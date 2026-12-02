@@ -265,6 +265,13 @@ INTERVAL_HOURS = 0.25
 # issue #5. Interconnectors appear only in the chart-only sensitivities (50% import / max export).
 # GAMMA_IC_DISPATCH=1 turns them on for a sensitivity run without editing this file.
 INTERCONNECTOR_DISPATCH = os.environ.get('GAMMA_IC_DISPATCH', '0') == '1'
+# Storage-sizing export (2 December 2026). GAMMA_NET_EXPORT_YEARS=2045 (comma-separated years)
+# writes, for each listed simulated year, the 15-minute demand, wind and solar available, constrained
+# and curtailed, and the firm residual (after wind, solar and the scenario's batteries, before imports)
+# for every weather year, to <scenario output folder>/net_series_<year>.csv, for
+# analysis/size_storage.py. Off by default, so published results are unchanged.
+NET_EXPORT_YEARS = {int(y) for y in os.environ.get('GAMMA_NET_EXPORT_YEARS', '').replace(' ', '').split(',') if y}
+
 # Imported electricity in the Overall Transition Progress shares. Default 0 from 12 November 2026:
 # the shares count only the imports in the dispatch, which are zero in the main runs
 # (INTERCONNECTOR_DISPATCH off), so the headline shares hold no imported electricity.
@@ -3292,6 +3299,7 @@ def _run_demonstrator():
             # The 2026 anchor year runs without interconnector flows, as the calibration did.
             export_cap_mw, import_cap_mw = ic_dispatch_caps(year)
             rows = []
+            net_frames = []          # storage-sizing export (NET_EXPORT_YEARS)
             selected_weather_years = complete_weather_years if weather_years is None else list(weather_years)
             for wy in selected_weather_years:
                 df_wy = merged[merged['year'] == wy]
@@ -3327,6 +3335,18 @@ def _run_demonstrator():
                 firm_mw = np.maximum(
                     0.0, demand - d['domestic_vre_mw'] - d['discharge_mw'] - d['import_mw']
                 ) + d['export_sync_mw']
+
+                if year in NET_EXPORT_YEARS:
+                    net_frames.append(pd.DataFrame({
+                        'datetime': df_wy['parsed_date'].to_numpy(),
+                        'weather_year': wy,
+                        'demand_mw': demand,
+                        'vre_avail_mw': avail + solar,
+                        'constrained_mw': d['con_w'] + d['con_s'],
+                        'curtailed_mw': d['curt_w'] + d['curt_s'],
+                        'residual_mw': np.maximum(0.0, demand - d['domestic_vre_mw'] - d['discharge_mw']),
+                    }))
+
                 win = None
                 if year == start_year and wy == start_year and anchor_record_last_month:
                     win = (df_wy['parsed_date'].dt.month <= anchor_record_last_month).to_numpy(dtype=float)
@@ -3443,6 +3463,10 @@ def _run_demonstrator():
                     row[f'all_{key}_con_twh'] = d[f'con_{tech}'].sum() * to_annual_twh
                     row[f'all_{key}_curt_twh'] = d[f'curt_{tech}'].sum() * to_annual_twh
                 rows.append(row)
+            if net_frames:
+                net_path = os.path.join(out_dir, f'net_series_{year}.csv')
+                pd.concat(net_frames, ignore_index=True).to_csv(net_path, index=False, float_format='%.1f')
+                print(f">> Storage-sizing series for {year} ({len(net_frames)} weather years) saved to '{net_path}'")
             residuals = np.concatenate([r.pop('firm_residual_series') for r in rows])
             out = pd.DataFrame(rows).mean().to_dict()
             # Peak firm residual is the worst interval over all weather years, not the average.

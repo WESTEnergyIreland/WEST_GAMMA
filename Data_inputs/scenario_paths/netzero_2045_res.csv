@@ -1,0 +1,9 @@
+# Comparison with an external least-cost study, renewables and storage case, 2045.
+# IE onshore 14 GW, offshore 7 GW, IE solar 13 GW from the study; NI held at its 2026 fleet (1.4 GW wind, 0.14 GW solar).
+# Storage here is Li-ion only (2 GW x 4 h, the 4 h is an assumption); long-duration storage is sized by analysis/size_storage.py.
+# demand_twh 70 is a first guess: adjust until the 2045 peak in monthly_demand_extremes.csv matches the study's peak.
+# SNSP and minimum units: TSO roadmap to 2035 (as EirGrid_Extended), then no minimum units (no gas in this case).
+year,ie_onshore_gw,ni_onshore_gw,offshore_gw,ie_solar_gw,ni_solar_gw,storage_mw,storage_mwh,demand_twh,snsp_pct,muon_units_ie,muon_units_ni
+2030,,,,,,,,,95,4,1
+2035,,,,,,,,,100,0,0
+2045,14.0,1.4,7.0,13.0,0.14,2000,8000,70,100,0,0
