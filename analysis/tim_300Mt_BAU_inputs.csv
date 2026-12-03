@@ -1,0 +1,11 @@
+# TIM 300Mt-BAU (mitigation_cb2024-300mt), Ireland only, from the TIM results portal data
+# (marei-epmg.github.io/TIM-Carbon-Budget-August_2024/data/mitigation_cb2024-300mt/*.json), fetched 3 Dec 2026.
+# Capacity: PWR_Cap (GW). elec_final_twh: SYS_FEC-ELCD_Sector, all sectors, PJ/3.6. Electrolysis is not in final consumption, so h2_electrolysis_twh = 0.
+# heat_elec_twh: RSD_WaterSpace_FuelCons RSDELC + SRV-COM_FEC_WS + SRV-PUB_FEC_WS (SRVELC). transport_elec_twh: TRA_FEC TRAELC.
+# dispatchable_nongas_mw: biomass + BECCS + hydrogen + hydro + waste capacity (PWR_Cap). TIM reports no storage, so storage is left blank.
+year,ie_onshore_gw,offshore_gw,ie_solar_gw,storage_mw,storage_mwh,elec_final_twh,h2_electrolysis_twh,heat_elec_twh,transport_elec_twh,dispatchable_nongas_mw
+2030,7.32,5.13,8.0,,,50.69,0,7.39,7.14,340
+2035,7.92,10.88,9.0,,,69.00,0,8.33,16.00,850
+2040,8.36,12.31,10.0,,,76.50,0,8.31,19.89,890
+2045,7.93,14.72,10.0,,,83.47,0,8.31,22.39,1300
+2050,7.54,17.16,10.0,,,85.81,0,8.78,25.11,2210

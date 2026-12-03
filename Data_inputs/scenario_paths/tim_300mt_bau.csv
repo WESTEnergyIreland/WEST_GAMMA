@@ -1,0 +1,9 @@
+# Gamma scenario path from TIM results (tim_300Mt_BAU_inputs.csv), written by analysis/tim_to_gamma.py.
+# demand_twh = (TIM final electricity - electrolysis) x 1.0 losses + NI (7.3 TWh in 2026 + 0.1/yr).
+# NI wind 1.4 GW and solar 0.14 GW held. SNSP / minimum units: TSO roadmap, none from 2035.
+year,ie_onshore_gw,ni_onshore_gw,offshore_gw,ie_solar_gw,ni_solar_gw,demand_twh,snsp_pct,muon_units_ie,muon_units_ni,nongas_firm_mw
+2030,7.320,1.400,5.130,8.000,0.140,58.390,95.000,4.000,1.000,340
+2035,7.920,1.400,10.880,9.000,0.140,77.200,100.000,0.000,0.000,850
+2040,8.360,1.400,12.310,10.000,0.140,85.200,100.000,0.000,0.000,890
+2045,7.930,1.400,14.720,10.000,0.140,92.670,100.000,0.000,0.000,1300
+2050,7.540,1.400,17.160,10.000,0.140,95.510,100.000,0.000,0.000,2210

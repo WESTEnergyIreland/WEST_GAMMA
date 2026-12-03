@@ -355,14 +355,15 @@ def gas_supply_gwh_per_day(year):
     return sum(gas_supply_parts(year))
 
 
-def gas_power_fuel_mw(firm_mw, year):
+def gas_power_fuel_mw(firm_mw, year, nongas_mw=None):
     """Gas burnt for power (MW, GCV) and oil-fired output (MW electric) for a 15-minute firm series.
 
     Non-gas plant takes the first GAS_NONGAS_FIRM_MW. The rest is split by the screening-curve
     band used for the fleet efficiency: output up to the band burns at FIRM_CCGT_EFFICIENCY,
     output above it at FIRM_PEAKER_EFFICIENCY, except the part Moneypoint covers on oil.
     """
-    g = np.maximum(0.0, np.asarray(firm_mw, dtype=float) - GAS_NONGAS_FIRM_MW)
+    nongas = GAS_NONGAS_FIRM_MW if nongas_mw is None else float(nongas_mw)
+    g = np.maximum(0.0, np.asarray(firm_mw, dtype=float) - nongas)
     if g.size == 0:
         return g, g
     k = int(np.ceil(g.size * min(1.0, FIRM_PEAKER_MAX_HOURS / 8760.0)))
@@ -885,7 +886,8 @@ def resolve_headroom_curve(name_or_path):
 # in the historical-trend run.
 SCENARIO_PATHS_SUBDIR = "scenario_paths"
 PATH_COLUMNS = ('ie_onshore_gw', 'ni_onshore_gw', 'offshore_gw', 'ie_solar_gw', 'ni_solar_gw',
-                'storage_mw', 'storage_mwh', 'demand_twh', 'snsp_pct', 'muon_units_ie', 'muon_units_ni')
+                'storage_mw', 'storage_mwh', 'demand_twh', 'snsp_pct', 'muon_units_ie', 'muon_units_ni',
+                'nongas_firm_mw')
 
 
 def load_scenario_path(name):
@@ -2257,6 +2259,7 @@ def _run_demonstrator():
                                  'reinforcement_steps', 'target_year', 'scenario_path', 'weather_years',
                                  'headroom_pipeline_cover_pct', 'battery_hours_target', 'battery_hours_target_year',
                                  'path_heat_growth_twh_per_year', 'path_transport_growth_twh_per_year',
+                                 'nongas_firm_mw', 'electrification_overflow',
                                  'run']
         lookup = {key(k): k for k in known}
         # Also accept Build_WIND_OFFSHORE / TID / HeadroomCurve style headers
@@ -2326,11 +2329,15 @@ def _run_demonstrator():
                     # Blank: the scenario's own rates (no change). Sensitivities that alter the
                     # rates set these to the rates of the scenario the path belongs to.
                     'path_heat_growth_twh_per_year': float('nan'),
-                    'path_transport_growth_twh_per_year': float('nan')}
+                    'path_transport_growth_twh_per_year': float('nan'),
+                    # Firm output that burns no gas (hydro, biomass, BECCS, hydrogen plant), MW; used
+                    # only in the gas check. A scenario path column nongas_firm_mw overrides it by year.
+                    'nongas_firm_mw': GAS_NONGAS_FIRM_MW}
         not_flagged = ('ie_reinforcement_pct', 'ni_reinforcement_pct', 'ie_reinforcement_mw_per_year',
                        'ni_reinforcement_mw_per_year', 'headroom_pipeline_cover_pct',
                        'storage_initial_soc_pct', 'battery_hours_target', 'battery_hours_target_year',
-                       'path_heat_growth_twh_per_year', 'path_transport_growth_twh_per_year')
+                       'path_heat_growth_twh_per_year', 'path_transport_growth_twh_per_year',
+                       'nongas_firm_mw')
         scenarios = []
         for i, row in table.iterrows():
             name = str(row.get('scenario', '')).strip()
@@ -2363,7 +2370,7 @@ def _run_demonstrator():
             sc['headroom_curve'] = str(hc).strip()
             for text_col, text_default in (('offshore_connection', DEFAULT_OFFSHORE_CONNECTION),
                                            ('reinforcement_steps', ''), ('scenario_path', ''),
-                                           ('weather_years', '')):
+                                           ('weather_years', ''), ('electrification_overflow', 'cap')):
                 sc[text_col] = text_default if is_blank(row, text_col) else str(row.get(text_col)).strip().lower()
             if is_blank(row, 'offshore_connection'):
                 sc['defaulted'].append('offshore_connection')
@@ -2404,6 +2411,7 @@ def _run_demonstrator():
         'celtic_energised_year': (2026, 2100), 'mares_energised_year': (2026, 2100),
         'target_year': (2030, 2100), 'headroom_pipeline_cover_pct': (0, 200),
         'battery_hours_target': (0, 12), 'battery_hours_target_year': (2027, 2100),
+        'nongas_firm_mw': (0, 30000),
     }
 
     def validate_scenarios(scenarios):
@@ -2646,6 +2654,12 @@ def _run_demonstrator():
         _pt = float(sc.get('path_transport_growth_twh_per_year', float('nan')))
         path_heat_growth_rate = _ph if np.isfinite(_ph) else heat_demand_growth_rate
         path_transport_growth_rate = _pt if np.isfinite(_pt) else transport_demand_growth_rate
+        electrification_overflow = str(sc.get('electrification_overflow', 'cap') or 'cap').strip().lower()
+        if electrification_overflow not in ('cap', 'background'):
+            record_check('scenarios', sc['scenario'], 'electrification_overflow is cap or background', 'FAIL',
+                         f"got '{electrification_overflow}'")
+            electrification_overflow = 'cap'
+        nongas_firm_mw_input = float(sc.get('nongas_firm_mw', GAS_NONGAS_FIRM_MW))
 
         # 2026 is a transition year before the assumed decarbonisation and
         # electrification trajectory begins. Use a fixed 0.9 TWh increase over
@@ -3166,13 +3180,32 @@ def _run_demonstrator():
                 background = d - n * (path_heat_growth_rate + path_transport_growth_rate)
             else:
                 background = base_demand_twh + n * background_demand_growth_rate
+            heat_inc, trans_inc, excess = electrification_increments(year)
+            if electrification_overflow == 'background':
+                # Heat and transport electricity above full electrification of the modelled heat and
+                # land-transport demand is kept, as flat load (e.g. industrial electrification in a
+                # TIM scenario), so total demand follows the path. Default 'cap' drops it, as before.
+                background += excess
+            return background + heat_inc + trans_inc
+
+        def electrification_increments(year):
+            """Heat and transport electricity added since 2026 (TWh), each capped at full
+            electrification, and the amount the caps removed (TWh)."""
+            n = max(0, year - start_year)
             heat_0 = BASE_HEAT_ELECTRICITY_TWH_2025 + DEFAULT_HEAT_DEMAND_GROWTH_TWH_PER_YEAR
             trans_0 = BASE_TRANSPORT_ELECTRICITY_TWH_2025 + DEFAULT_TRANSPORT_DEMAND_GROWTH_TWH_PER_YEAR
             heat_cap = ALL_ISLAND_HEAT_DEMAND_TWH / HEAT_COP
             trans_cap = ALL_ISLAND_TRANSPORT_DEMAND_TWH / TRANSPORT_DISPLACEMENT_FACTOR
             heat_inc = max(0.0, min(heat_cap, heat_0 + n * heat_demand_growth_rate) - heat_0)
             trans_inc = max(0.0, min(trans_cap, trans_0 + n * transport_demand_growth_rate) - trans_0)
-            return background + heat_inc + trans_inc
+            excess = (n * heat_demand_growth_rate - heat_inc) + (n * transport_demand_growth_rate - trans_inc)
+            return heat_inc, trans_inc, max(0.0, excess)
+
+        def nongas_firm_for_year(year):
+            """Firm output that burns no gas (MW), for the gas check: path column or scenario value."""
+            if path_has('nongas_firm_mw'):
+                return max(0.0, path_value('nongas_firm_mw', year, nongas_firm_mw_input))
+            return nongas_firm_mw_input
 
         def snsp_fraction_for_year(year):
             """SNSP limit: the 2026 limit in the anchor year, then the path or the scenario value."""
@@ -3193,6 +3226,16 @@ def _run_demonstrator():
         def snsp_muon_label(year):
             return (f"SNSP: {100 * snsp_fraction_for_year(year):.0f}% | "
                     f"MUON: {muon_floor_for_year(year):.0f} MW")
+
+        _capped = {y: electrification_increments(y)[2] for y in range(start_year + 1, final_year + 1)}
+        _worst = max(_capped, key=_capped.get) if _capped else None
+        if _worst is not None and _capped[_worst] > 0.1:
+            record_check('scenarios', sc['scenario'], 'heat and transport demand within full-electrification caps',
+                         'PASS' if electrification_overflow == 'background' else 'WARN',
+                         f"{_capped[_worst]:.1f} TWh above the caps in {_worst}; "
+                         + ("kept as flat load (electrification_overflow = background)"
+                            if electrification_overflow == 'background'
+                            else "dropped from demand (set electrification_overflow = background to keep it)"))
 
         if scenario_path_df is not None:
             print(f">> With the path: demand {demand_for_year(final_year):.1f} TWh, SNSP "
@@ -3261,7 +3304,7 @@ def _run_demonstrator():
 
         def gas_daily(df_wy, firm_mw, year, wy):
             """Daily gas demand (GWh/d, GCV) for one weather year, stored in gas_records."""
-            fuel_mw, oil_mw = gas_power_fuel_mw(firm_mw, year)
+            fuel_mw, oil_mw = gas_power_fuel_mw(firm_mw, year, nongas_firm_for_year(year))
             dates = df_wy['parsed_date'].dt.normalize().to_numpy()
             t = df_wy['temp_c'].to_numpy(dtype=float) if 'temp_c' in df_wy else np.full(len(df_wy), np.nan)
             g = pd.DataFrame({'date': dates, 'power': fuel_mw * INTERVAL_HOURS / 1000.0,
