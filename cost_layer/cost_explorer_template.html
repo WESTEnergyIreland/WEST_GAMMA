@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gamma cost explorer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --color-fg: light-dark(#191919, #efefef);
+        --color-fg-muted: light-dark(#666666, #9c9c9c);
+        --color-bg: light-dark(#f9f9f9, #0b0b0b);
+        --color-panel: light-dark(#ffffff, #191919);
+        --color-border-line: light-dark(#e7e7e7, #303030);
+        --color-warn: light-dark(#b97800, #fbb315);
+        --font-anthropic-sans:
+          system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-anthropic-serif: Georgia, "Times New Roman", serif;
+        --cds-font-size-caption: 13px;
+        --cds-font-size-body: 16px;
+        --cds-font-size-heading: 18px;
+        --cds-font-size-title: 32px;
+        --cds-font-weight-medium: 600;
+        --cds-gap-sm: 8px;
+        --cds-gap-md: 14px;
+        --cds-gap-lg: 22px;
+        --cds-pad-md: 12px;
+        --cds-pad-lg: 18px;
+        --cds-radius: 8px;
+        --cds-chart-muted: light-dark(#9a9a9a, #7a7a7a);
+        --cds-chart-grid: light-dark(#e7e7e7, #303030);
+        --cds-chart-axis: light-dark(#c2c2c2, #474747);
+        --cds-text-secondary: light-dark(#666666, #9c9c9c);
+        --cds-surface-popover: light-dark(#ffffff, #222222);
+        --cds-border: light-dark(#d6d6d6, #3a3a3a);
+        --cds-shadow-popover: 0 4px 14px rgb(0 0 0 / 0.18);
+        --s1: light-dark(#257de0, #338ced);
+        --s2: light-dark(#f47230, #e76624);
+        --s3: light-dark(#00b894, #00a888);
+        --s4: light-dark(#f2a600, #d28e05);
+        --s5: light-dark(#ee7fac, #e24d8b);
+        --s6: light-dark(#008a17, #0aac23);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--color-bg);
+        color: var(--color-fg);
+        font: 16px/1.5 var(--font-anthropic-sans);
+        overflow-x: clip;
+      }
+      #dash-root {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(18px, 3vw, 40px) max(4vw, 16px);
+      }
+      .dash-select {
+        font: inherit;
+        font-size: 16px;
+        padding: 8px 10px;
+        border: 1px solid var(--cds-border);
+        border-radius: var(--cds-radius);
+        background-color: var(--color-panel);
+        color: var(--color-fg);
+        min-height: 44px;
+      }
+      .dash-select:focus-visible {
+        outline: 2px solid var(--s1);
+        outline-offset: 2px;
+      }
+    </style>
+    <script>
+      /*__D3__*/
+    </script>
+    <script>
+      // Local stand-in for the hosted page's data layer: the data are embedded below by make_cost_page.py.
+      window.gcData = __DATA__;
+      window.gcDraws = {};
+      window.gcHooks = [];
+      window.gcRun = (name) => {
+        const fn = gcDraws[name];
+        if (fn)
+          document
+            .querySelectorAll('[data-draw="' + name + '"]')
+            .forEach((el) => fn(el));
+      };
+      window.dash = {
+        colors: [
+          "var(--s1)",
+          "var(--s2)",
+          "var(--s3)",
+          "var(--s4)",
+          "var(--s5)",
+          "var(--s6)",
+        ],
+        data: (id) => ({ status: "ok", data: gcData[id] || [] }),
+        onData: (fn) => {
+          gcHooks.push(fn);
+        },
+        draw: (name, fn) => {
+          if (fn) gcDraws[name] = fn;
+          else gcRun(name);
+        },
+      };
+    </script>
+  </head>
+  <body>
+    <div id="dash-root">
+      <style>
+        .gc {
+          display: grid;
+          gap: var(--cds-gap-lg);
+          font-family: var(--font-anthropic-sans);
+          color: var(--color-fg);
+        }
+        .gc h1 {
+          font: 400 var(--cds-font-size-title)/1.1 var(--font-anthropic-serif);
+          margin: 0;
+        }
+        .gc h2 {
+          font-size: var(--cds-font-size-heading);
+          font-weight: var(--cds-font-weight-medium);
+          margin: 0 0 2px;
+        }
+        .gc p {
+          margin: 0;
+          max-width: 70ch;
+        }
+        .gc-sub {
+          color: var(--color-fg-muted);
+          font-size: var(--cds-font-size-caption);
+        }
+        .gc-warn {
+          border: 1px solid var(--color-warn);
+          border-radius: var(--cds-radius);
+          padding: var(--cds-pad-md);
+          max-width: none;
+        }
+        .gc-bar {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--cds-gap-md);
+          align-items: end;
+        }
+        .gc-bar label {
+          display: grid;
+          gap: 4px;
+          font-size: var(--cds-font-size-caption);
+          color: var(--color-fg-muted);
+        }
+        .gc-cards {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(11em, 1fr));
+          gap: var(--cds-gap-md);
+        }
+        .gc-card,
+        .gc-panel {
+          background: var(--color-panel);
+          border: 1px solid var(--color-border-line);
+          border-radius: var(--cds-radius);
+          padding: var(--cds-pad-lg);
+        }
+        .gc-card b {
+          display: block;
+          font: 400 var(--cds-font-size-title)/1.15 var(--font-anthropic-serif);
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .gc-two {
+          display: grid;
+          gap: var(--cds-gap-lg);
+          grid-template-columns: minmax(0, 1fr);
+        }
+        @media (min-width: 760px) {
+          .gc-two {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          }
+        }
+        .gc-fig {
+          position: relative;
+          min-height: 260px;
+          margin-top: var(--cds-gap-sm);
+        }
+        .gc-fig svg {
+          display: block;
+          width: 100%;
+        }
+        .gc-tick {
+          fill: var(--cds-text-secondary);
+          font-size: var(--cds-font-size-caption);
+          font-family: var(--font-anthropic-sans);
+        }
+        .gc-keys {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px 14px;
+          font-size: var(--cds-font-size-caption);
+          margin-top: var(--cds-gap-sm);
+        }
+        .gc-keys span {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          white-space: nowrap;
+        }
+        .gc-keys i {
+          width: 12px;
+          height: 12px;
+          border-radius: 3px;
+          flex: none;
+        }
+        .gc-tip {
+          position: absolute;
+          top: 8px;
+          pointer-events: none;
+          background: var(--cds-surface-popover);
+          border: 1px solid var(--cds-border);
+          box-shadow: var(--cds-shadow-popover);
+          border-radius: var(--cds-radius);
+          padding: 8px 10px;
+          font-size: var(--cds-font-size-caption);
+          min-width: 11em;
+          z-index: 2;
+        }
+        .gc-tip div {
+          display: flex;
+          gap: 8px;
+          align-items: center;
+          white-space: nowrap;
+        }
+        .gc-tip div span:last-child {
+          margin-left: auto;
+          font-variant-numeric: tabular-nums;
+        }
+        .gc-tip i {
+          width: 9px;
+          height: 9px;
+          border-radius: 2px;
+          flex: none;
+        }
+        .gc-tip strong {
+          display: block;
+          margin-bottom: 4px;
+        }
+        .gc-scroll{overflow-x:auto}
+.gc-src{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-md)}
+.gc-src caption{text-align:left;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body);padding-bottom:6px}
+.gc-src th,.gc-src td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--color-border-line)}
+.gc-src th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);border-top:0}
+.gc-src td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.gc-src td.w{min-width:22em}
+.gc-flag{display:inline-block;border:1px solid var(--color-warn);border-radius:4px;padding:0 5px;margin-right:6px;white-space:nowrap}
+.gc a{color:inherit}
+        .gc details {
+          color: var(--color-fg-muted);
+          font-size: var(--cds-font-size-caption);
+        }
+        .gc details li {
+          margin: 4px 0;
+          max-width: 80ch;
+        }
+      </style>
+
+      <div class="gc">
+        <header>
+          <h1 id="gc-title">Gamma cost explorer</h1>
+          <p id="gc-lede">
+            On <b data-draw="scn">—</b> with <b data-draw="kase">—</b> costs,
+            the electricity system costs €<b
+              data-draw="pv"
+              data-source="summary"
+              data-field="pv_system_cost_eur_bn"
+              >—</b
+            >
+            bn in present value from 2026 to 2050, or €<b
+              data-draw="lcoe"
+              data-source="summary"
+              data-field="levelised_eur_per_mwh"
+              >—</b
+            >
+            per MWh of demand.
+          </p>
+        </header>
+
+        <p class="gc-warn" id="gc-warning"><strong>Draft cost inputs.</strong> Costs, prices and rates come from the published sources listed under <a href="#gc-origins">Where the cost inputs come from</a>, most of them for Great Britain or Denmark and in mixed price years. The network rate rests on an unsourced share of the CRU's approved spend, and the export price is still a placeholder. Do not quote the totals.</p>
+
+        <div class="gc-bar" id="gc-controls">
+          <label
+            >Scenario
+            <select class="dash-select" id="gc-scenario">
+              <option value="EirGrid_Extended">EirGrid Extended</option>
+              <option value="Historical_Trend">Historical Trend</option>
+            </select>
+          </label>
+          <label
+            >Cost case
+            <select class="dash-select" id="gc-case">
+              <option value="low">Low</option>
+              <option value="central" selected>Central</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="gc-cards" id="gc-cards">
+          <div class="gc-card" id="gc-card-pv">
+            <b
+              >€<span
+                data-draw="pv"
+                data-source="summary"
+                data-field="pv_system_cost_eur_bn"
+                >—</span
+              >
+              bn</b
+            ><span class="gc-sub"
+              >System cost, present value, 2026 to 2050</span
+            >
+          </div>
+          <div class="gc-card" id="gc-card-lcoe">
+            <b
+              >€<span
+                data-draw="lcoe"
+                data-source="summary"
+                data-field="levelised_eur_per_mwh"
+                >—</span
+              ></b
+            ><span class="gc-sub"
+              >Per MWh of demand (present value of cost over present value of
+              demand)</span
+            >
+          </div>
+          <div class="gc-card" id="gc-card-gas">
+            <b
+              >€<span
+                data-draw="gas"
+                data-source="summary"
+                data-field="pv_gas_carbon_eur_bn"
+                >—</span
+              >
+              bn</b
+            ><span class="gc-sub">Of which gas fuel and carbon</span>
+          </div>
+          <div class="gc-card" id="gc-card-dd">
+            <b
+              >€<span
+                data-draw="ddcost"
+                data-source="summary"
+                data-field="pv_cost_on_dispatched_down_eur_bn"
+                >—</span
+              >
+              bn</b
+            ><span class="gc-sub"
+              >Wind and solar cost spent on output that is dispatched down</span
+            >
+          </div>
+          <div class="gc-card" id="gc-card-co2">
+            <b
+              ><span
+                data-draw="co2"
+                data-source="summary"
+                data-field="cumulative_co2_mt"
+                >—</span
+              >
+              Mt</b
+            ><span class="gc-sub"
+              >CO2 from gas burnt for power, 2026 to 2050</span
+            >
+          </div>
+        </div>
+
+        <section class="gc-panel" id="gc-cost">
+          <h2>Yearly system cost by component</h2>
+          <p class="gc-sub">
+            € bn per year, real 2026 money. Capital is spread over each asset's
+            life. Network reinforcement is priced per kW of wind and solar
+            added, in every year.
+          </p>
+          <div class="gc-keys">
+            <span><i data-c="0"></i>Onshore wind</span
+            ><span><i data-c="1"></i>Offshore wind</span
+            ><span><i data-c="2"></i>Solar</span>
+            <span><i data-c="3"></i>Storage</span
+            ><span
+              ><i data-c="4"></i>Firm plant, interconnectors and network</span
+            ><span><i data-c="5"></i>Gas fuel and carbon</span>
+          </div>
+          <div
+            class="gc-fig dash-skeleton"
+            data-draw="costchart"
+            data-source="annual"
+          ></div>
+        </section>
+
+        <section class="gc-panel" id="gc-capacity">
+          <h2>Installed wind and solar in the same years</h2>
+          <p class="gc-sub">
+            GW installed, from the Gamma run. This is the build-out the costs
+            above pay for.
+          </p>
+          <div class="gc-keys">
+            <span><i data-c="0"></i>Onshore wind</span
+            ><span><i data-c="1"></i>Offshore wind</span
+            ><span><i data-c="2"></i>Solar</span>
+          </div>
+          <div
+            class="gc-fig dash-skeleton"
+            data-draw="capchart"
+            data-source="annual"
+          ></div>
+        </section>
+
+        <div class="gc-two">
+          <section class="gc-panel" id="gc-windcost">
+            <h2>Wind cost per MWh: available against used</h2>
+            <p class="gc-sub">
+              € per MWh. The gap between the lines is what constraint and
+              curtailment add to the cost of each MWh delivered.
+            </p>
+            <div class="gc-keys">
+              <span><i data-c="m"></i>Per MWh available</span
+              ><span><i data-c="0"></i>Per MWh used</span>
+            </div>
+            <div
+              class="gc-fig dash-skeleton"
+              data-draw="windchart"
+              data-source="annual"
+            ></div>
+          </section>
+          <section class="gc-panel" id="gc-dispatchdown">
+            <h2>Wind dispatch down</h2>
+            <p class="gc-sub">
+              Constraint plus curtailment, % of available wind energy,
+              all-island, from the Gamma run.
+            </p>
+            <div
+              class="gc-fig dash-skeleton"
+              data-draw="ddchart"
+              data-source="annual"
+            ></div>
+          </section>
+        </div>
+
+        <section class="gc-panel" id="gc-compare">
+          <h2>The two scenarios compared</h2>
+          <p class="gc-sub">
+            Yearly system cost, € bn. The line is the central cost case and the
+            band runs from the low case to the high case. This chart does not
+            change with the controls.
+          </p>
+          <div class="gc-keys">
+            <span><i data-c="0"></i>EirGrid Extended</span
+            ><span><i data-c="1"></i>Historical Trend</span>
+          </div>
+          <div
+            class="gc-fig dash-skeleton"
+            data-draw="cmpchart"
+            data-source="annual"
+          ></div>
+        </section>
+
+        <section class="gc-panel" id="gc-origins">
+          <h2>Where the cost inputs come from</h2>
+          <p class="gc-sub">Read from <code>cost_assumptions_technologies.csv</code> and <code>cost_assumptions_parameters.csv</code> when this page was built. Values are low, central and high. The documents are linked in the Sources table, read from <code>cost_sources.csv</code>.</p>
+          <div class="gc-scroll" data-draw="origins"></div>
+        </section>
+
+        <details id="gc-notes">
+          <summary>What is counted and what is not</summary>
+          <ul>
+            <li>
+              Counted: capital and fixed operating cost of onshore wind,
+              offshore wind, solar, storage, firm plant and interconnectors;
+              network reinforcement, priced per kW of wind and solar added; gas
+              fuel and carbon for power.
+            </li>
+            <li>
+              Not counted: oil-fired output, gas used
+              outside power, and payments to generators for constraint (a
+              transfer, reported separately by the cost script).
+            </li>
+            <li>
+              Capacities, demand and dispatch down come from the Gamma run in
+              <code>scenario_outputs</code>. Costs come from
+              <code>cost_layer.py</code>, which reads that run. This page was
+              built on __BUILT__; run <code>make_cost_page.py</code> to refresh
+              it.
+            </li>
+            <li>
+              System cost is not a price. Gamma has no market, so nothing here
+              is a wholesale price or a generator's revenue.
+            </li>
+          </ul>
+        </details>
+      </div>
+
+      <script>
+        {
+          const gc = { scenario: "EirGrid_Extended", kase: "central" };
+          const NAMES = {
+            EirGrid_Extended: "EirGrid Extended",
+            Historical_Trend: "Historical Trend",
+          };
+          const MUTED = "var(--cds-chart-muted)";
+          const C = (i) => dash.colors[i % dash.colors.length];
+          const pick = (sc, k) =>
+            dash
+              .data("annual")
+              .data.filter((r) => r.scenario === sc && r.case === k)
+              .sort((a, b) => a.year - b.year);
+          const col = (rows, f) => rows.map((r) => +r[f]);
+          const DRAWN = [
+            "scn",
+            "kase",
+            "pv",
+            "lcoe",
+            "gas",
+            "ddcost",
+            "co2",
+            "costchart",
+            "capchart",
+            "windchart",
+            "ddchart",
+            "cmpchart",
+          ];
+
+          dash.onData(() => {
+            for (const i of document.querySelectorAll(".gc-keys i[data-c]"))
+              i.style.background =
+                i.dataset.c === "m" ? MUTED : C(+i.dataset.c);
+          });
+          const sSel = document.getElementById("gc-scenario"),
+            cSel = document.getElementById("gc-case");
+          const changed = () => {
+            if (sSel) gc.scenario = sSel.value;
+            if (cSel) gc.kase = cSel.value;
+            DRAWN.forEach((n) => dash.draw(n));
+          };
+          if (sSel) sSel.addEventListener("change", changed);
+          if (cSel) cSel.addEventListener("change", changed);
+
+          dash.draw("scn", (el) => {
+            el.textContent = NAMES[gc.scenario];
+          });
+          dash.draw("kase", (el) => {
+            el.textContent = gc.kase;
+          });
+          const figure = (name, field) =>
+            dash.draw(name, (el) => {
+              const g = dash.data("summary");
+              const r =
+                g.status === "ok"
+                  ? g.data.find(
+                      (d) => d.scenario === gc.scenario && d.case === gc.kase,
+                    )
+                  : null;
+              el.dataset.where = "scenario=" + gc.scenario + "&case=" + gc.kase;
+              el.textContent = r ? r[field] : "—";
+            });
+          figure("pv", "pv_system_cost_eur_bn");
+          figure("lcoe", "levelised_eur_per_mwh");
+          figure("gas", "pv_gas_carbon_eur_bn");
+          figure("ddcost", "pv_cost_on_dispatched_down_eur_bn");
+          figure("co2", "cumulative_co2_mt");
+
+          // One chart routine: lines, optional stacked areas, optional low-high bands, optional shaded years.
+          const chart = (el, build) => {
+            const g = dash.data("annual");
+            el.classList.toggle("dash-skeleton", g.status === "loading");
+            if (g.status !== "ok" || !g.data.length) {
+              el.textContent =
+                g.status === "error" ? "This chart could not load." : "—";
+              return;
+            }
+            const o = build();
+            el.replaceChildren();
+            const W = el.clientWidth || 600,
+              H = o.height || 260,
+              m = { t: 12, r: 16, b: 26, l: 48 },
+              n = o.x.length;
+            const svg = d3
+              .select(el)
+              .append("svg")
+              .attr("width", W)
+              .attr("height", H)
+              .attr("role", "img")
+              .attr("aria-label", o.label);
+            const x = d3
+              .scaleLinear()
+              .domain([o.x[0], o.x[n - 1]])
+              .range([m.l, W - m.r]);
+            const layers = o.stack
+              ? d3
+                  .stack()
+                  .keys(d3.range(o.series.length))
+                  .value((i, k) => o.series[k].v[i])(d3.range(n))
+              : null;
+            const top = layers
+              ? d3.max(layers[layers.length - 1], (d) => d[1])
+              : d3.max([
+                  ...o.series.flatMap((s) => s.v),
+                  ...(o.bands || []).flatMap((b) => b.hi),
+                ]);
+            const y = d3
+              .scaleLinear()
+              .domain([0, top || 1])
+              .nice(5)
+              .range([H - m.b, m.t]);
+            for (const t of y.ticks(5)) {
+              svg
+                .append("line")
+                .attr("x1", m.l)
+                .attr("x2", W - m.r)
+                .attr("y1", y(t))
+                .attr("y2", y(t))
+                .style("stroke", "var(--cds-chart-grid)");
+              svg
+                .append("text")
+                .attr("class", "gc-tick")
+                .attr("x", m.l - 6)
+                .attr("y", y(t))
+                .attr("dy", ".32em")
+                .attr("text-anchor", "end")
+                .text(o.fmt(t));
+            }
+            const step = W < 520 ? 10 : 5;
+            for (const yr of o.x.filter((v) => v % step === 0)) {
+              svg
+                .append("text")
+                .attr("class", "gc-tick")
+                .attr("x", x(yr))
+                .attr("y", H - 8)
+                .attr("text-anchor", "middle")
+                .text(yr);
+            }
+            if (o.shadeFrom) {
+              const x0 = x(o.shadeFrom - 0.5);
+              svg
+                .append("rect")
+                .attr("x", x0)
+                .attr("y", m.t)
+                .attr("width", W - m.r - x0)
+                .attr("height", H - m.b - m.t)
+                .style("fill", MUTED)
+                .style("opacity", 0.14);
+              svg
+                .append("text")
+                .attr("class", "gc-tick")
+                .attr("x", x0 + 6)
+                .attr("y", m.t + 13)
+                .text(
+                  W < 520
+                    ? "Network unpriced"
+                    : "Network not priced from " + o.shadeFrom,
+                );
+            }
+            for (const b of o.bands || []) {
+              svg
+                .append("path")
+                .attr(
+                  "d",
+                  d3
+                    .area()
+                    .x((d, i) => x(o.x[i]))
+                    .y0((d, i) => y(b.lo[i]))
+                    .y1((d, i) => y(b.hi[i]))(b.lo),
+                )
+                .style("fill", b.color)
+                .style("opacity", 0.16);
+            }
+            if (layers) {
+              const area = d3
+                .area()
+                .x((d, i) => x(o.x[i]))
+                .y0((d) => y(d[0]))
+                .y1((d) => y(d[1]));
+              layers.forEach((l, k) =>
+                svg
+                  .append("path")
+                  .attr("d", area(l))
+                  .style("fill", o.series[k].color)
+                  .style("stroke", "var(--color-panel)")
+                  .style("stroke-width", 1.5),
+              );
+            } else {
+              const line = d3
+                .line()
+                .x((d, i) => x(o.x[i]))
+                .y((d) => y(d));
+              for (const s of o.series)
+                svg
+                  .append("path")
+                  .attr("d", line(s.v))
+                  .style("fill", "none")
+                  .style("stroke", s.color)
+                  .style("stroke-width", 2);
+            }
+            const rule = svg
+              .append("line")
+              .attr("y1", m.t)
+              .attr("y2", H - m.b)
+              .style("stroke", "var(--cds-chart-axis)")
+              .style("display", "none");
+            const tip = d3
+              .select(el)
+              .append("div")
+              .attr("class", "gc-tip")
+              .style("display", "none");
+            const show = (ev) => {
+              const px = d3.pointer(ev, svg.node())[0];
+              const i = Math.max(
+                0,
+                Math.min(n - 1, Math.round(x.invert(px)) - o.x[0]),
+              );
+              rule
+                .style("display", null)
+                .attr("x1", x(o.x[i]))
+                .attr("x2", x(o.x[i]));
+              tip.style("display", null).html("");
+              tip.append("strong").text(o.x[i]);
+              const list = o.stack ? [...o.series].reverse() : o.series;
+              for (const s of list) {
+                const row = tip.append("div");
+                row.append("i").style("background", s.color);
+                row.append("span").text(s.name);
+                row.append("span").text(o.tip(s.v[i]));
+              }
+              if (o.stack) {
+                const row = tip.append("div");
+                row.append("span").text("Total");
+                row.append("span").text(o.tip(d3.sum(o.series, (s) => s.v[i])));
+              }
+              const tw = tip.node().offsetWidth,
+                left =
+                  x(o.x[i]) + 12 + tw > W
+                    ? x(o.x[i]) - 12 - tw
+                    : x(o.x[i]) + 12;
+              tip.style("left", Math.max(0, left) + "px");
+            };
+            svg
+              .on("pointermove", show)
+              .on("pointerdown", show)
+              .on("pointerleave", () => {
+                rule.style("display", "none");
+                tip.style("display", "none");
+              });
+          };
+          dash.draw('origins', (el) => {
+    el.replaceChildren();
+    const table = (caption, heads, rows) => {
+      const t = d3.select(el).append('table').attr('class', 'gc-src');
+      t.append('caption').text(caption);
+      t.append('thead').append('tr').selectAll('th').data(heads).join('th').text((d) => d);
+      const tb = t.append('tbody');
+      for (const r of rows) {
+        const tr = tb.append('tr');
+        r.cells.forEach((c) => tr.append('td').attr('class', 'n').text(c));
+        const td = tr.append('td').attr('class', 'w');
+        td.append('span').attr('class', 'gc-flag').text(r.status);
+        td.append('span').text(r.note);
+      }
+    };
+    const status = (n) => /^\s*PLACEHOLDER/i.test(n) ? 'Placeholder' : /^\s*DRAFT/i.test(n) ? 'Draft, sourced' : 'Set';
+    const clean = (n) => String(n || '').replace(/^\s*(DRAFT\.?|PLACEHOLDER[, ]*(NOT SOURCED\.?)?)\s*-?\s*/i, '');
+    const three = (a, b, c) => a === b && b === c ? String(b) : a + ' / ' + b + ' / ' + c;
+    table('Technology costs', ['Item', 'Build cost', 'Fixed cost per year', 'Life', 'Build cost change', 'Origin'],
+      (gcData.tech || []).map((t) => ({ status: status(t.note), note: clean(t.note), cells: [t.technology.replace(/_/g, ' '),
+        three(t.capex_low, t.capex_central, t.capex_high) + (t.cost_basis === 'eur_per_kwh' ? ' €/kWh' : ' €/kW'),
+        three(t.fom_low, t.fom_central, t.fom_high), t.life_years + ' years', t.capex_change_pct_per_year + '% a year'] })));
+    table('Prices and rates', ['Item', 'Value', 'Unit', 'Origin'],
+      (gcData.par || []).map((p) => ({ status: status(p.note), note: clean(p.note), cells: [p.parameter.replace(/_/g, ' '), three(p.low, p.central, p.high), p.unit] })));
+  {
+      const src = gcData.sources || [];
+      if (src.length) {
+        const t = d3.select(el).append('table').attr('class', 'gc-src');
+        t.append('caption').text('Sources');
+        t.append('thead').append('tr').selectAll('th').data(['Document', 'Published by', 'Date', 'Used for']).join('th').text((d) => d);
+        const tb = t.append('tbody');
+        for (const s of src) {
+          const tr = tb.append('tr');
+          const td = tr.append('td').attr('class', 'w');
+          if (/^https?:\/\//.test(s.url)) td.append('a').attr('href', s.url).attr('target', '_blank').attr('rel', 'noopener').text(s.title);
+          else td.text(s.title);
+          tr.append('td').text(s.publisher); tr.append('td').attr('class', 'n').text(s.date); tr.append('td').text(s.used_for);
+        }
+      }
+    }
+  });
+  const bn = (v) => "€" + v.toFixed(2) + " bn",
+            gw = (v) => v.toFixed(1) + " GW";
+          const firstUnpriced = (rows) => {
+            const r = rows.find((d) => +d.network_unpriced === 1);
+            return r ? +r.year : null;
+          };
+
+          dash.draw("costchart", (el) =>
+            chart(el, () => {
+              const r = pick(gc.scenario, gc.kase);
+              const parts = [
+                ["Onshore wind", "onshore_eur_bn"],
+                ["Offshore wind", "offshore_eur_bn"],
+                ["Solar", "solar_eur_bn"],
+                ["Storage", "storage_eur_bn"],
+                [
+                  "Firm plant, interconnectors and network",
+                  "firm_network_eur_bn",
+                ],
+                ["Gas fuel and carbon", "gas_carbon_eur_bn"],
+              ];
+              return {
+                x: col(r, "year"),
+                stack: true,
+                height: 520,
+                shadeFrom: firstUnpriced(r),
+                fmt: (t) => "€" + t,
+                tip: bn,
+                label:
+                  "Stacked area chart of yearly system cost by component, 2026 to 2050",
+                series: parts.map((p, i) => ({
+                  name: p[0],
+                  color: C(i),
+                  v: col(r, p[1]),
+                })),
+              };
+            }),
+          );
+          dash.draw("capchart", (el) =>
+            chart(el, () => {
+              const r = pick(gc.scenario, gc.kase);
+              return {
+                x: col(r, "year"),
+                fmt: (t) => t,
+                tip: gw,
+                label:
+                  "Line chart of installed onshore wind, offshore wind and solar in GW, 2026 to 2050",
+                series: [
+                  ["Onshore wind", "wind_onshore_gw"],
+                  ["Offshore wind", "wind_offshore_gw"],
+                  ["Solar", "solar_gw"],
+                ].map((p, i) => ({ name: p[0], color: C(i), v: col(r, p[1]) })),
+              };
+            }),
+          );
+          dash.draw("windchart", (el) =>
+            chart(el, () => {
+              const r = pick(gc.scenario, gc.kase);
+              return {
+                x: col(r, "year"),
+                fmt: (t) => "€" + t,
+                tip: (v) => "€" + v.toFixed(0) + "/MWh",
+                label:
+                  "Line chart of wind cost per MWh available and per MWh used, 2026 to 2050",
+                series: [
+                  {
+                    name: "Per MWh available",
+                    color: MUTED,
+                    v: col(r, "wind_eur_per_mwh_available"),
+                  },
+                  {
+                    name: "Per MWh used",
+                    color: C(0),
+                    v: col(r, "wind_eur_per_mwh_used"),
+                  },
+                ],
+              };
+            }),
+          );
+          dash.draw("ddchart", (el) =>
+            chart(el, () => {
+              const r = pick(gc.scenario, gc.kase);
+              return {
+                x: col(r, "year"),
+                fmt: (t) => t + "%",
+                tip: (v) => v.toFixed(1) + "%",
+                label:
+                  "Line chart of wind dispatch down as a percentage of available wind energy, 2026 to 2050",
+                series: [
+                  {
+                    name: "Wind dispatch down",
+                    color: C(0),
+                    v: col(r, "wind_dispatch_down_pct"),
+                  },
+                ],
+              };
+            }),
+          );
+          dash.draw("cmpchart", (el) =>
+            chart(el, () => {
+              const ids = ["EirGrid_Extended", "Historical_Trend"],
+                c = ids.map((s) => pick(s, "central"));
+              return {
+                x: col(c[0], "year"),
+                shadeFrom: firstUnpriced(c[0]),
+                fmt: (t) => "€" + t,
+                tip: bn,
+                label:
+                  "Line chart comparing yearly system cost of the two scenarios, with a band from the low to the high cost case",
+                series: ids.map((s, i) => ({
+                  name: NAMES[s] + ", central",
+                  color: C(i),
+                  v: col(c[i], "total_eur_bn"),
+                })),
+                bands: ids.map((s, i) => ({
+                  color: C(i),
+                  lo: col(pick(s, "low"), "total_eur_bn"),
+                  hi: col(pick(s, "high"), "total_eur_bn"),
+                })),
+              };
+            }),
+          );
+        }
+      </script>
+
+      <script>
+        {
+          const all = () => {
+            gcHooks.forEach((fn) => fn());
+            Object.keys(gcDraws).forEach(gcRun);
+          };
+          all();
+          let t;
+          window.addEventListener("resize", () => {
+            clearTimeout(t);
+            t = setTimeout(all, 120);
+          });
+        }
+      </script>
+    </div>
+  </body>
+</html>
