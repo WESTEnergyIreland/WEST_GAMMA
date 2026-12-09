@@ -15,7 +15,7 @@ import os
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_RUN = os.path.join(HERE, '..', 'WEST_GAMMA-main', 'WEST_GAMMA-main', 'scenario_outputs')
+DEFAULT_RUN = os.path.join(HERE, '..', 'scenario_outputs')
 CASES = ('low', 'central', 'high')
 
 

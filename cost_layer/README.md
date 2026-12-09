@@ -4,13 +4,19 @@ Puts euros against a finished Gamma run. Gamma is not changed and does not need 
 to change a cost: edit the two CSVs and run this script again (a few seconds).
 
 ```
-python cost_layer.py ..\WEST_GAMMA-main\WEST_GAMMA-main\scenario_outputs
+python cost_layer.py ..\scenario_outputs
+python make_cost_page.py
 python cost_layer.py <scenario_outputs> --end 2040 --scenarios EirGrid_Extended
 python cost_layer.py <scenario_outputs> --exclude-existing-capex
 ```
 
 Writes `cost_outputs/cost_summary.csv` (one row per scenario and cost case) and
 `cost_outputs/<scenario>/cost_by_year_{low,central,high}.csv`.
+
+`make_cost_page.py` writes the charts to `cost_explorer.html`. To view them, open
+`cost_explorer.html` in a web browser (Chrome, Edge or Firefox): double-click it, or run
+`start cost_explorer.html`. The charts are drawn by JavaScript, so an editor's preview pane may
+show the page without them. Do not open `cost_explorer_template.html`: it holds no data.
 
 ## ALL COST VALUES ARE PLACEHOLDERS
 
@@ -20,13 +26,13 @@ result is quoted. Money is real base-year EUR.
 
 ## What is counted
 
-| Item | From Gamma column | Treatment |
-|---|---|---|
-| Onshore, offshore wind, solar, storage (power + energy), firm plant, interconnectors | capacity columns named in the technology CSV | vintage annuity at capex x CRF(discount rate, life), rebuilt at end of life; plus fixed O&M |
-| Network reinforcement | rise in the sum of `Headroom_*_MW` after the first forecast year | as above, EUR per kW of headroom |
-| Gas fuel and carbon | `Gas_Power_TWh_GCV` | gas price; emission factor x carbon price path |
-| Imports / exports | `Import_TWh`, `Export_TWh` | price / revenue (zero unless Gamma ran with `GAMMA_IC_DISPATCH=1`) |
-| Constraint and curtailment compensation | `Recoverable_Grid_Constraint_TWh`, `Operational_Curtailment_Oversupply_TWh` | reported as transfers, **not** added to system cost |
+| Item                                                                                 | From Gamma column                                                           | Treatment                                                                                   |
+| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Onshore, offshore wind, solar, storage (power + energy), firm plant, interconnectors | capacity columns named in the technology CSV                                | vintage annuity at capex x CRF(discount rate, life), rebuilt at end of life; plus fixed O&M |
+| Network reinforcement                                                                | rise in the sum of `Headroom_*_MW` after the first forecast year            | as above, EUR per kW of headroom                                                            |
+| Gas fuel and carbon                                                                  | `Gas_Power_TWh_GCV`                                                         | gas price; emission factor x carbon price path                                              |
+| Imports / exports                                                                    | `Import_TWh`, `Export_TWh`                                                  | price / revenue (zero unless Gamma ran with `GAMMA_IC_DISPATCH=1`)                          |
+| Constraint and curtailment compensation                                              | `Recoverable_Grid_Constraint_TWh`, `Operational_Curtailment_Oversupply_TWh` | reported as transfers, **not** added to system cost                                         |
 
 Key outputs: total system cost per year; present value over the window; levelised system cost
 (PV cost / PV demand, EUR/MWh); wind and solar cost per MWh available vs per MWh used

@@ -1,0 +1,7 @@
+Scenario,Case,From,To,PV_System_Cost_EURbn,Levelised_System_Cost_EUR_per_MWh,PV_Gas_and_Carbon_EURbn,PV_Network_Reinforcement_EURbn,PV_RES_Cost_on_Dispatched_Down_EURbn,PV_Constraint_Compensation_EURbn (transfer),Cumulative_CO2_Mt,Years_With_Network_Unpriced,2030_System_EUR_per_MWh,2030_Wind_EUR_per_MWh_Avail,2030_Wind_EUR_per_MWh_Used,2040_System_EUR_per_MWh,2040_Wind_EUR_per_MWh_Avail,2040_Wind_EUR_per_MWh_Used,2050_System_EUR_per_MWh,2050_Wind_EUR_per_MWh_Avail,2050_Wind_EUR_per_MWh_Used
+EirGrid_Extended,low,2026,2050,93.11,98.02,22.47,8.3,10.04,0.95,133.59,0,88.46,54.4,66.86,103.31,64.87,84.91,116.56,67.87,98.94
+EirGrid_Extended,central,2026,2050,126.55,136.1,27.43,12.41,13.83,1.18,133.59,0,119.26,77.53,95.28,146.09,92.58,121.18,167.03,97.03,141.44
+EirGrid_Extended,high,2026,2050,162.49,197.79,29.98,24.37,16.4,1.34,133.59,0,167.61,108.68,133.56,221.0,129.2,169.11,258.13,135.17,197.04
+Historical_Trend,low,2026,2050,72.42,86.39,26.66,4.26,4.05,0.87,160.81,0,79.64,38.32,43.65,92.13,58.09,70.12,92.33,55.24,67.19
+Historical_Trend,central,2026,2050,96.66,117.73,32.62,6.36,5.6,1.08,160.81,0,103.77,54.59,62.18,128.58,82.92,100.08,130.77,78.82,95.87
+Historical_Trend,high,2026,2050,119.7,164.42,35.55,12.4,6.73,1.24,160.81,0,137.44,77.59,88.37,187.26,116.02,140.03,195.18,110.28,134.15
