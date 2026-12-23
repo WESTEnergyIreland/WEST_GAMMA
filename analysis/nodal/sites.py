@@ -3,6 +3,7 @@ import difflib
 import json
 import re
 from collections import deque
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -47,8 +48,20 @@ def farms(case):
     g["bus"] = g.node.map(lookup)
     zone = pd.read_csv(INPUTS / "area_zone_map.csv").set_index("area").zone
     g["zone"] = g.area.map(zone)
+    # EirGrid's dispatch down regions differ from the ECP areas: its regional capacities for 2022 to 2025 fit only if these
+    # stations of areas A and C count as West
+    g.loc[g.node.isin(["Corderry", "Garvagh", "Sliabh Bawn"]), "zone"] = "W"
     g["controllable"] = g.control.astype(str).str.strip() == "Y"
     return g.reset_index(drop=True)
+
+
+def built(names, day):
+    """Share of each farm's capacity in service on a day: a straight line between the two dates in farm_connections.csv.
+    Farms that are not in that file were connected by July 2022 and are in service throughout."""
+    c = pd.read_csv(Path(__file__).with_name("farm_connections.csv"), parse_dates=["start", "full"]).set_index("name")
+    c = c.reindex(names)
+    share = (day - c.start) / (c.full - c.start)
+    return share.clip(0, 1).fillna(1.0).values
 
 
 def ni_wind(case):

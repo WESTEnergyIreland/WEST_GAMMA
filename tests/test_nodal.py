@@ -80,3 +80,11 @@ def test_outage_of_a_circuit_since_looped_into_a_station():
     assert m.match(label) == [2]  # one leg of Bravo-Charlie-Delta, the higher reactance
     m.named = {2}  # the programme lists Charlie-Delta itself, so the outage is on the other route
     assert m.match(label) == [3]
+
+
+def test_farms_enter_service_between_their_two_dates():
+    names = ["Derrinlough Wind Farm", "Croaghonagh 1 Windfarm (Merged with Carrickalangan)", "a farm connected before 2022"]
+    share = lambda day: sites.built(names, pd.Timestamp(day))
+    assert share("2023-06-30").tolist() == [0, 0, 1]
+    assert np.allclose(share("2024-07-01"), [182 / 365, 0, 1])
+    assert share("2025-06-30").tolist() == [1, 0, 1]

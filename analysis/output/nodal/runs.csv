@@ -1,5 +1,4 @@
 year,run,model_pct,recorded_pct,daily_correlation,overload_left_gwh,hours_failed
-2025,+ only committed units redispatch (full model),4.748,6.682,0.841,15.589,0
 2025,Trial set-up,1.445,6.682,0.657,0.0,0
 2025,"+ recorded trade, hydro, curtailment and minimum units",0.687,6.682,0.769,0.0,0
 2025,+ ERA5 wind at each farm,2.229,6.682,0.757,0.0,0
@@ -7,11 +6,15 @@ year,run,model_pct,recorded_pct,daily_correlation,overload_left_gwh,hours_failed
 2025,+ grid transformers,4.103,6.682,0.846,105.413,0
 2025,+ uncontrollable farms stay on,4.116,6.682,0.846,103.338,0
 2025,+ cross-border 110 kV ties at zero flow,4.505,6.682,0.849,14.101,0
-2021,Full model,1.969,4.464,0.818,0.061,0
-2022,Full model,3.298,4.823,0.798,5.433,0
-2023,Full model,2.855,4.2,0.713,5.918,0
-2024,Full model,2.737,5.119,0.656,0.0,0
-2025,"Full model, intact network",2.632,6.682,0.773,0.0,0
-2025,"Full model, post-contingency limit 100% of rating",6.489,6.682,0.857,35.541,0
-2025,"Full model, cuts by constraint group",4.892,6.682,0.841,16.115,0
-2025,"Full model, EirGrid's published groups",4.903,6.682,0.841,16.103,0
+2025,+ only committed units redispatch,4.748,6.682,0.841,15.589,0
+2025,+ farms only from their connection (full model),4.453,6.682,0.824,15.614,0
+2021,Full model,1.435,4.464,0.86,0.048,0
+2022,Full model,2.62,4.823,0.792,5.434,0
+2023,Full model,2.468,4.2,0.759,5.993,0
+2024,Full model,2.792,5.119,0.681,0.0,0
+2025,"Full model, intact network",2.374,6.682,0.758,0.0,0
+2025,"Full model, post-contingency limit 100% of rating",6.229,6.682,0.849,35.539,0
+2025,"Full model, cuts by constraint group",4.58,6.682,0.823,16.12,0
+2025,"Full model, EirGrid's published groups",4.598,6.682,0.824,16.127,0
+2025,"Full model, two 110 kV lines open at Louth",4.529,6.682,0.842,15.716,0
+2025,"Full model, Kinnegad-Mullingar 110 kV open",4.426,6.682,0.825,15.855,0

@@ -8,11 +8,11 @@ Percentages are IE wind constraint as a share of IE available wind energy. No pa
 
 | Year | Recorded (%) | Model (%) | Correlation of daily energy |
 |---|---|---|---|
-| 2021 | 4.5 | 2.0 | 0.82 |
-| 2022 | 4.8 | 3.3 | 0.80 |
-| 2023 | 4.2 | 2.9 | 0.71 |
-| 2024 | 5.1 | 2.7 | 0.66 |
-| 2025 | 6.7 | 4.7 | 0.84 |
+| 2021 | 4.5 | 1.4 | 0.86 |
+| 2022 | 4.8 | 2.6 | 0.79 |
+| 2023 | 4.2 | 2.5 | 0.76 |
+| 2024 | 5.1 | 2.8 | 0.68 |
+| 2025 | 6.7 | 4.5 | 0.82 |
 
 The model is below the record in every year, so it is not used in place of Gamma's zone limits.
 
@@ -27,26 +27,29 @@ Build-up for 2025, each row adding to the one above:
 | Grid transformers | 4.1 |
 | Uncontrollable farms stay on | 4.1 |
 | Cross-border 110 kV ties at zero flow | 4.5 |
-| Only committed units redispatch (full model) | 4.7 |
+| Only committed units redispatch | 4.7 |
+| Farms only from their connection (full model) | 4.5 |
 
 Zones for 2025, controllable farms, % of their available energy:
 
 | Zone | Recorded | Model |
 |---|---|---|
-| NW | 13.0 | 12.2 |
-| W | 10.2 | 8.1 |
-| MID | 12.0 | 4.0 |
-| NE | 0.4 | 6.3 |
-| SE | 1.6 | 2.8 |
-| SW | 1.9 | 1.1 |
+| NW | 13.0 | 7.8 |
+| W | 10.2 | 9.4 |
+| MID | 12.0 | 3.0 |
+| NE | 0.4 | 6.6 |
+| SE | 1.6 | 3.2 |
+| SW | 1.9 | 1.4 |
 
-Sensitivities for 2025: 2.6% without outages, 4.9% when farms are cut in EirGrid-style groups instead of by the least amount (with either the model's own group membership or EirGrid's published one), and 6.5% when post-contingency flow is held to 100% of rating instead of 110%. The last is close to the recorded total, but the zones do not match (MID 5.6% against 12.0%, NE 8.3% against 0.4%, NW 16.9% against 13.0%). It is a sensitivity and not a calibration.
+Sensitivities for 2025: 2.4% without outages, 4.6% when farms are cut in EirGrid-style groups instead of by the least amount (with either the model's own group membership or EirGrid's published one), and 6.2% when post-contingency flow is held to 100% of rating instead of 110%. The last is close to the recorded total, but the zones do not match (MID 4.5% against 12.0%, NE 8.6% against 0.4%). It is a sensitivity and not a calibration.
 
 ### Midlands and north-east
 
-Three 2025 outages near Derryiron and Cushaling were missing or on the wrong circuit in the first version. Correcting them moved MID from 3.3% to 4.0%. EirGrid's published groups move it to 4.1%. Most of the MID shortfall remains and its cause is not established. Cauteen, Lisheen, Thurles, Ikerrin and Kill Hill hold 36% of available controllable MID wind, and the model cuts 0.8% there against 5.7% at the other MID stations. EirGrid lists voltage constraint groups at Cauteen and Thurles, which a real-power model cannot reproduce. Voltage is therefore a candidate, but if the other stations were right those five would need a 23% cut to reach the recorded MID figure. The record used here is by zone, so this cannot be tested by station.
+MID remains far below the record and its cause is not established. EirGrid's published groups move it from 3.0% to 3.1%. EirGrid lists voltage constraint groups at Cauteen and Thurles, which a real-power model cannot reproduce, so voltage is a candidate. The record used here is by zone, so this cannot be tested by station.
 
-The NE overshoot looks like a separate error. On nine sample days in October and November 2025 it comes mainly from the 110 kV circuits around Louth (Drybridge-Louth, Meath Hill-Louth, Gorman-Meath Hill) on loss of the Gorman-Louth 220 kV circuit, while the MID cuts come from circuits around Cushaling, Rinawade and Lanesboro. EirGrid's published groups for the north-east cover other circuits. Splitting of the 110 kV network at Louth, which is not modelled, is a possible reason.
+NE is far above the record. Outages take it from 0.4% to 3.3% in the build-up, and holding the cross-border 110 kV ties at zero flow takes it from 3.5% to 5.8%. Opening Drybridge-Louth and Meath Hill-Louth all year lowers it from 6.6% to 4.1%, so the 110 kV network at Louth explains part of the overshoot at most. There is no published statement that EirGrid opens these lines, so this is a test and not part of the model. The circuit that binds for most hours in the north-east is Garballagh-Gorman on loss of Corduff-Gallanstown (631 hours).
+
+EirGrid does say that it opens the Kinnegad circuit at Mullingar to reduce constraint in the west. Opening it all year changes no zone by more than 0.2 points.
 
 Tables are in `analysis/output/nodal/`.
 
@@ -54,7 +57,7 @@ Tables are in `analysis/output/nodal/`.
 
 1. **Network** (`network.py`). DC load flow on EirGrid's 2024 study cases (winter peak and summer valley), all-island, with shift factors and line outage factors. Lines and grid transformers are both monitored and tripped. Ratings follow EirGrid's seasons; spring and autumn use the mean of the summer and winter ratings. Circuits uprated during 2025 take their new rating from the date they returned to service.
 2. **Outages** (`outages.py`). Each circuit in EirGrid's Transmission Outage Programme is matched by name to the network and switched off on its published dates. Where a station has since been built into a circuit, one leg of the new route is opened.
-3. **Farms and weather** (`sites.py`). Connected IE wind and solar farms from the ECP-GSS-1 generation list are placed on their 110 kV node. ERA5 100 m wind speed sets how output is spread between wind farms each hour. The total is scaled to recorded availability, so ERA5 does not change the energy available.
+3. **Farms and weather** (`sites.py`). Connected IE wind and solar farms from the ECP-GSS-1 generation list are placed on their 110 kV node. ERA5 100 m wind speed sets how output is spread between wind farms each hour. The total is scaled to recorded availability, so ERA5 does not change the energy available. Farms connected after July 2022 enter service between the two dates in `farm_connections.csv`: wind farms so that regional capacity matches EirGrid's year-end figures, solar farms between the freeze dates of successive ECP generation lists. The dates are inferred, not published. Croaghonagh (138 MW) and Drehid (60 MW) are connected in the GSS-1 list but absent from EirGrid's regional capacity at the end of 2025, so they are out of service in all years here. Corderry, Garvagh and Sliabh Bawn count as West, because EirGrid's regional capacities fit only that way.
 4. **Dispatch** (`dispatch.py`). Recorded curtailment is removed first. Interconnector flows, the flow across the border, hydro, demand and Northern Ireland generation are as recorded. A linear programme then moves thermal plant and, where that is not enough, cuts wind and solar by the smallest amount that clears the overloads. A farm is used only if at least 5% of its cut reaches the overloaded circuit. Post-contingency flows may reach 110% of rating.
 
 Assumptions that are ours, not EirGrid's: the thermal merit order, 700 MW of headroom on committed units, minimum output of 45% of capacity for a combined cycle, the wind farm power curve, and solar output spread by capacity.
@@ -64,7 +67,7 @@ Assumptions that are ours, not EirGrid's: the thermal merit order, 700 MW of hea
 - The network is the end-2024 case in every year. For 2021 to 2023 it contains circuits and stations that were not yet built.
 - The outage programmes online for 2021 to 2023 are plans from February to April of each year, not outcomes. The 2024 file covers only part of the year. The 2025 file (3 November 2025) covers the full year. Forced outages are in none of them.
 - Real power only. Voltage limits, which EirGrid lists for Cauteen, Ballylickey and Thurles, are not modelled.
-- Station reconfiguration (sectionalising) is not modelled. EirGrid uses it to reduce constraint, so the model can overstate constraint in places.
+- Station reconfiguration (sectionalising) is not modelled. EirGrid's group overview describes splitting Flagford or Arva at 110 kV and opening the Kinnegad circuit at Mullingar to reduce constraint, so the model can overstate constraint in places.
 - Northern Ireland constraint is not modelled. NI output is an input.
 - Distribution network limits are not modelled.
 
@@ -87,5 +90,6 @@ This model uses data published by EirGrid plc and SONI Limited, which is gratefu
 - EirGrid and SONI, *System Data Quarter Hourly*, 2020 to 2025.
 - EirGrid and SONI, *Wind Dispatch Tool Constraint Group Overview*, 1 February 2024: how constraint groups are formed, and their membership.
 - EirGrid, ECP-GSS-1 generation list and dispatch down records (already in `Data_inputs/`).
+- EirGrid, ECP-2.2, ECP-2.3 and ECP-2.4 generation lists, and EirGrid and SONI, *Annual Renewable Energy Constraint and Curtailment Report*, 2022 to 2025: connection dates and regional capacity.
 - Station coordinates: EirGrid Transmission Development Plan 2024 map, as extracted in O. Doherty's `ecp-dashboard` repository on GitHub. It shows no licence, so the file is downloaded and not copied here.
 - ERA5: Hersbach, H. *et al.* (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999-2049. https://doi.org/10.1002/qj.3803. Contains modified Copernicus Climate Change Service information, read from the NSF NCAR archive. Neither the European Commission nor ECMWF is responsible for any use made of it.

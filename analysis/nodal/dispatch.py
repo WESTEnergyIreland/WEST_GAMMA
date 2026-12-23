@@ -68,7 +68,9 @@ class Options:
     ties: str = "open"          # 110 kV phase-shifter ties to Northern Ireland: "open" (scheduled at zero flow) or "free"
     group: float | None = None  # EirGrid-style groups: cut pro rata all farms with at least this share of the largest
     #                             shift factor; None = least-cut redispatch
+    connected: bool = True      # farms enter service on the dates in farm_connections.csv
     published: bool = False     # with `group`: use EirGrid's published membership for the circuits in PUBLISHED
+    opened: tuple = ()          # circuits kept open all year, as (station, station) pairs: a test of sectionalising
     days: tuple | None = None   # restrict to these days of the year (0-based)
 
 
@@ -117,6 +119,8 @@ class Fleet:
         f["bus"] = f.bus.astype(int)
         self.farms = f.groupby(["type", "bus", "controllable", "zone"], as_index=False).mec.sum()
         self.farms = self.farms.sort_values("type", ascending=False).reset_index(drop=True)
+        keys = ["type", "bus", "controllable", "zone"]
+        self.list = f.merge(self.farms.reset_index(names="row")[keys + ["row"]], on=keys)
         self.is_wind = (self.farms.type == "wind").values
         self.latlon = sites.coordinates(case)
         self.ni_wind = sites.ni_wind(case)
@@ -135,6 +139,11 @@ class Fleet:
         def at(name, kv):
             return bus.index[(bus.name.str.startswith(name)) & (bus.kv == kv)][0]
         self.links = {"ewic": at("PORTAN", 380), "greenlink": at("GREAT ISLAND", 220), "moyle": at("BALLYCR", 275)}
+
+    def capacity(self, day):
+        """MW of each row of `farms` in service on a day."""
+        mw = self.list.mec * sites.built(self.list["name"], day)
+        return mw.groupby(self.list.row).sum().reindex(self.farms.index).values
 
     def minimum(self, ie_wind):
         """Minimum stable output of the units EirGrid's operational constraints keep on (four IE units, two of them in
@@ -207,6 +216,9 @@ def _day(y, day):
         b = fl.case.branch
         out += tuple(b.index[(b.f.map(fl.case.bus.name) == "LETTERKENNY") & (b.t.map(fl.case.bus.name) == "STRA_PST")
                              | (b.f.map(fl.case.bus.name) == "CORRACLASSY") & (b.t.map(fl.case.bus.name) == "ENNK_PST")])
+    for one, two in opt.opened:
+        b, station_ = fl.case.branch, fl.case.bus.name
+        out += tuple(b.index[(b.f.map(station_) == one) & (b.t.map(station_) == two) & (b.kind == "line")])
     grid = Grid(fl.case, out, opt.transformers)
     ix, n = grid.ix, len(grid.ids)
     rate = grid.rate.copy()
@@ -220,7 +232,7 @@ def _day(y, day):
 
     fm = fl.farms
     there = live(fm.bus)
-    cap = np.where(there, fm.mec.values, 0.0)
+    cap = np.where(there, fl.capacity(day) if opt.connected else fm.mec.values, 0.0)
     wind = fl.is_wind
     th = fl.thermal[live(fl.thermal.index)]
     fbus, tbus = ix[fm.bus.where(there, th.index[0])].values, ix[th.index].values
@@ -237,7 +249,7 @@ def _day(y, day):
     w_total = (hours["av"] - (hours.curtailment if opt.boundary else 0)).clip(lower=0).values
     W = sites.share(cf, cap[wind], w_total)
     s_total = (hours.ie_solar - (hours.solar_curtailment if opt.boundary else 0)).clip(lower=0).values
-    S = cap[~wind] / cap[~wind].sum() * s_total[:, None]
+    S = cap[~wind] / max(cap[~wind].sum(), 1.0) * s_total[:, None]  # no solar farm is connected before 2023
     nw = live(fl.ni_wind.index)
     N = sites.share(ncf[:, nw], fl.ni_wind.values[nw], hours.ni_wind.values)
     fixed = ~fm.controllable.values if opt.controllable else np.zeros(len(fm), bool)

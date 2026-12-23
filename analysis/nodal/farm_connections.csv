@@ -1,0 +1,65 @@
+name,node,type,mec,start,full,basis
+Ardderoo 2 (Formerly Buffy),Knockranny,wind,64.2,2023-01-01,2023-12-31,regional capacity at year end
+Ardderoo Wind Farm,Knockranny,wind,27.0,2023-01-01,2023-12-31,regional capacity at year end
+Oweninny Power (2),Bellacorick,wind,83.0,2023-01-01,2023-12-31,regional capacity at year end
+Sheskin (1),Bellacorick,wind,32.9,2024-01-01,2024-12-31,regional capacity at year end
+Knockglass Solar Farm,Macroom,solar,4.0,2023-10-12,2024-10-31,generation lists
+Hilltown PV,Baltrasna,solar,9.99,2023-10-12,2024-10-31,generation lists
+Ballycullane Solar Park,Great Island,solar,4.99,2023-10-12,2024-10-31,generation lists
+Blusheens Solar (1),Wexford,solar,7.98,2023-10-12,2024-10-31,generation lists
+Curraghmartin Solar Park,Waterford,solar,3.99,2023-10-12,2024-10-31,generation lists
+Millvale PV,Ballybeg,solar,8.0,2022-07-31,2023-10-12,generation lists
+Hortland PV (from merge Knockanally and Hortland),Dunfirth,solar,14.0,2023-10-12,2024-10-31,generation lists
+Lisnageeragh Solar Farm,Richmond,solar,4.0,2024-10-31,2026-03-31,generation lists
+Liss Solar Farm (prev Lands at Liss),Mullingar,solar,4.0,2024-10-31,2026-03-31,generation lists
+Crossfield,Mallow,solar,4.95,2023-10-12,2024-10-31,generation lists
+Dromalour,Glenlara,solar,4.95,2023-10-12,2024-10-31,generation lists
+Drombeg Solar Park,Drombeg,solar,50.0,2024-10-31,2026-03-31,generation lists
+Beaulieu PV,Drybridge,solar,3.99,2023-10-12,2024-10-31,generation lists
+Painestown Hill Solar Farm,Baltrasna,solar,7.14,2023-10-12,2024-10-31,generation lists
+Castlekelly Solar PV Farm,Kilkenny,solar,4.0,2024-10-31,2026-03-31,generation lists
+Courtown Solar Farm (previously Coolnastudd),Banoge,solar,4.0,2024-10-31,2026-03-31,generation lists
+Rosspile Solar Farm,Rosspile,solar,95.0,2022-07-31,2023-10-12,generation lists
+Tullabeg Solar Park,Tullabeg,solar,50.0,2023-10-12,2024-10-31,generation lists
+Coolyduff,Kilbarry,solar,4.95,2023-10-12,2024-10-31,generation lists
+DePuy Synthes Turbine2,Barnahely,wind,0.99,2023-10-12,2024-10-31,generation lists
+Drumgarriff South,Kilbarry,solar,4.95,2024-10-31,2026-03-31,generation lists
+Shanagraigue,Trabeg,solar,4.95,2023-10-12,2024-10-31,generation lists
+Blundelstown,Blundelstown,solar,60.0,2023-10-12,2024-10-31,generation lists
+Bullstown Solar Farm,Finglas,solar,8.42,2024-10-31,2026-03-31,generation lists
+Dunmurry Springs PV,Newbridge,solar,12.0,2024-10-31,2026-03-31,generation lists
+Gallanstown Solar,Gallanstown,solar,119.0,2023-10-12,2024-10-31,generation lists
+Kerdiffstown PV,Monread,solar,4.0,2024-10-31,2026-03-31,generation lists
+Lehinch Solar Farm,Thornsberry,solar,4.0,2023-10-12,2024-10-31,generation lists
+Timahoe North solar,Timahoe,solar,70.0,2024-10-31,2026-03-31,generation lists
+Cloncreen Wind farm,Cushaling,wind,75.0,2022-01-01,2022-12-31,regional capacity at year end
+Lenalea Wind Farm,Lenalea,wind,30.1,2023-01-01,2023-12-31,regional capacity at year end
+Cloghan Wind Farm,Derrycarney,wind,34.0,2023-01-01,2023-12-31,regional capacity at year end
+Taghart (1),Meath Hill,wind,23.06,2022-01-01,2022-12-31,regional capacity at year end
+Lisheen 3,Lisheen,wind,28.8,2023-01-01,2023-12-31,regional capacity at year end
+Macallian Solar,Crane,solar,9.0,2023-10-12,2024-10-31,generation lists
+Gorey Solar,Banoge,solar,4.0,2023-10-12,2024-10-31,generation lists
+Davidstown Solar,Wexford,solar,4.95,2023-10-12,2024-10-31,generation lists
+Lurrig Solar Farm,Midleton,solar,3.6,2023-10-12,2024-10-31,generation lists
+Croaghonagh 1 Windfarm (Merged with Carrickalangan),Croaghonagh,wind,138.1,2026-01-01,2026-12-31,not in regional capacity at end 2025
+Clooncon East Single WTG,Athlone,wind,0.9,2024-10-31,2026-03-31,generation lists
+Crossmore (1),Booltiagh,wind,15.0,2025-01-01,2025-12-31,regional capacity at year end
+Friarspark (was Glebe Golf Course),Navan,solar,4.0,2024-10-31,2026-03-31,generation lists
+Gaskinstown Solar Farm,Deenes,solar,85.0,2024-10-31,2026-03-31,generation lists
+Gillinstown Solar,Garballagh,solar,95.0,2022-07-31,2023-10-12,generation lists
+Ballymacadam (Monraha) Solar PV Farm,Cahir,solar,21.0,2024-10-31,2026-03-31,generation lists
+Monroe East solar from merge Ballyfowloo Lawclon,Cahir,solar,8.0,2024-10-31,2026-03-31,generation lists
+Rathnaskilloge,Rathnaskilloge,solar,95.0,2024-10-31,2026-03-31,generation lists
+Clogheravaddy Wind Farm (Phase 3),Binbane,wind,3.6,2024-01-01,2024-12-31,regional capacity at year end
+Drumlins Park wind,Lislea,wind,48.8,2024-01-01,2024-12-31,regional capacity at year end
+Crossmore (2),Booltiagh,wind,10.2,2025-01-01,2025-12-31,regional capacity at year end
+Lysaghtstown Solar,Lysaghtstown,solar,87.0,2023-10-12,2024-10-31,generation lists
+Cushaling wind (loop into Cushaling - Newbridge),Philipstown,wind,50.0,2025-01-01,2025-12-31,regional capacity at year end
+Drehid wind,Mulgeeth,wind,60.0,2026-01-01,2026-12-31,not in regional capacity at end 2025
+Moanvane wind,Mount Lucas,wind,56.4,2024-01-01,2024-12-31,regional capacity at year end
+Harlockstown Solar (Gallanstown Solar Extension),Gallanstown,solar,31.6,2024-10-31,2026-03-31,generation lists
+Yellow River Wind Farm,Derryiron,wind,101.0,2025-01-01,2025-12-31,regional capacity at year end
+Cooltubbrid West Solar,Dungarvan,solar,4.0,2024-10-31,2026-03-31,generation lists
+Rathlockstown Solar,Gallanstown,solar,18.9,2024-10-31,2026-03-31,generation lists
+Derrinlough Wind Farm,Stonestown,wind,105.0,2024-01-01,2024-12-31,regional capacity at year end
+Finnis PV,Bandon,solar,8.5,2024-10-31,2026-03-31,generation lists

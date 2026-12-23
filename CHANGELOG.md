@@ -3,6 +3,30 @@
 Handover record of changes to `DemonstratorV2.py` and its data builder `build_all_island_dd.py`.
 The full methodology is in `Technical_Briefing_README.docx`.
 
+## Nodal model: farm connection dates and EirGrid's regions: 23 December 2026
+
+Branch `nodal-transmission-model`. `Gamma.py` is not affected. Both changes correct inputs; neither was chosen for its effect on the result, and the total falls further below the record in every year except 2024.
+- `farm_connections.csv`, `sites.built`, option `connected`: farms connected after July 2022 now enter service over the period in which EirGrid's regional capacities (wind) or generation lists (solar) show them. Before, every farm in the early 2026 list was in service from 2021. Croaghonagh and Drehid are out of service throughout, as EirGrid's regional capacity at the end of 2025 does not include them.
+- `sites.farms`: Corderry, Garvagh and Sliabh Bawn count as West. Before, `area_zone_map.csv` put the first two in NW and Sliabh Bawn in MID. Regional capacity at year end now agrees with EirGrid's within 37 MW for 2023 to 2025. The map file, which Gamma uses, is not changed.
+- `dispatch.py`: option `opened` holds named circuits open. Two new sensitivities use it.
+
+| IE wind constraint, % of IE available wind energy | Recorded | Before | Now |
+|---|---|---|---|
+| 2021 | 4.46 | 2.0 | 1.43 |
+| 2022 | 4.82 | 3.3 | 2.62 |
+| 2023 | 4.20 | 2.9 | 2.47 |
+| 2024 | 5.12 | 2.7 | 2.79 |
+| 2025 | 6.68 | 4.75 | 4.45 |
+
+| Zone, controllable wind 2025, % of its available energy | Recorded | Before | Now |
+|---|---|---|---|
+| NW | 13.0 | 12.2 | 7.8 |
+| W | 10.2 | 8.1 | 9.4 |
+| MID | 12.0 | 4.0 | 3.0 |
+| NE | 0.4 | 6.3 | 6.6 |
+| SE | 1.6 | 2.8 | 3.2 |
+| SW | 1.9 | 1.1 | 1.4 |
+
 ## Nodal model: midlands outages corrected: 23 December 2026
 
 Branch `nodal-transmission-model`. `Gamma.py` is not affected.

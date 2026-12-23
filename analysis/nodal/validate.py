@@ -1,6 +1,6 @@
-"""Nodal model against recorded IE wind constraint: the 2025 step-by-step build-up, 2021 to 2025, and four sensitivities.
+"""Nodal model against recorded IE wind constraint: the 2025 step-by-step build-up, 2021 to 2025, and six sensitivities.
 
-Usage: python analysis/nodal/validate.py        (about 20 minutes on four cores; needs fetch.py 2021 2022 2023 2024 2025)
+Usage: python analysis/nodal/validate.py        (about 35 minutes on four cores; needs fetch.py 2021 2022 2023 2024 2025)
 Writes analysis/output/nodal/{runs,zones,months,circuits}.csv.
 """
 import pandas as pd
@@ -9,7 +9,7 @@ from dispatch import INPUTS, Options, run, summary
 
 OUT = INPUTS.parent / "analysis" / "output" / "nodal"
 START = dict(boundary=False, weather=False, outages=False, transformers=False, controllable=False, commitment=False,
-             ties="free")
+             ties="free", connected=False)
 STEPS = [("Trial set-up", {}),
          ("+ recorded trade, hydro, curtailment and minimum units", dict(boundary=True)),
          ("+ ERA5 wind at each farm", dict(weather=True)),
@@ -17,7 +17,10 @@ STEPS = [("Trial set-up", {}),
          ("+ grid transformers", dict(transformers=True)),
          ("+ uncontrollable farms stay on", dict(controllable=True)),
          ("+ cross-border 110 kV ties at zero flow", dict(ties="open")),
-         ("+ only committed units redispatch (full model)", dict(commitment=True))]
+         ("+ only committed units redispatch", dict(commitment=True)),
+         ("+ farms only from their connection (full model)", dict(connected=True))]
+
+LOUTH = (("DRYBRIDGE", "LOUTHA"), ("MEATH HILL", "LOUTHB"))
 
 
 def jobs():
@@ -31,6 +34,8 @@ def jobs():
     yield 2025, "Full model, post-contingency limit 100% of rating", Options(n1_limit=1.0)
     yield 2025, "Full model, cuts by constraint group", Options(group=0.5)
     yield 2025, "Full model, EirGrid's published groups", Options(group=0.5, published=True)
+    yield 2025, "Full model, two 110 kV lines open at Louth", Options(opened=LOUTH)
+    yield 2025, "Full model, Kinnegad-Mullingar 110 kV open", Options(opened=(("KINNEGAD", "MULLINGAR"),))
 
 
 def recorded_zones(year):
