@@ -1,14 +1,14 @@
 year,run,month,model_pct,recorded_pct
-2025,+ only committed units redispatch (full model),1,2.2,2.1
-2025,+ only committed units redispatch (full model),2,2.8,2.8
-2025,+ only committed units redispatch (full model),3,4.9,3.7
-2025,+ only committed units redispatch (full model),4,1.5,3.8
-2025,+ only committed units redispatch (full model),5,3.6,6.0
-2025,+ only committed units redispatch (full model),6,4.7,7.8
-2025,+ only committed units redispatch (full model),7,3.0,5.3
-2025,+ only committed units redispatch (full model),8,3.5,9.7
-2025,+ only committed units redispatch (full model),9,8.9,12.6
-2025,+ only committed units redispatch (full model),10,8.4,11.4
+2025,+ only committed units redispatch (full model),1,2.3,2.1
+2025,+ only committed units redispatch (full model),2,3.1,2.8
+2025,+ only committed units redispatch (full model),3,5.0,3.7
+2025,+ only committed units redispatch (full model),4,1.6,3.8
+2025,+ only committed units redispatch (full model),5,3.9,6.0
+2025,+ only committed units redispatch (full model),6,4.9,7.8
+2025,+ only committed units redispatch (full model),7,3.3,5.3
+2025,+ only committed units redispatch (full model),8,3.6,9.7
+2025,+ only committed units redispatch (full model),9,9.3,12.6
+2025,+ only committed units redispatch (full model),10,8.2,11.4
 2025,+ only committed units redispatch (full model),11,7.9,9.7
 2025,+ only committed units redispatch (full model),12,2.4,5.0
 2025,Trial set-up,1,0.1,2.1
@@ -47,52 +47,52 @@ year,run,month,model_pct,recorded_pct
 2025,+ ERA5 wind at each farm,10,3.2,11.4
 2025,+ ERA5 wind at each farm,11,2.9,9.7
 2025,+ ERA5 wind at each farm,12,1.3,5.0
-2025,+ 2025 outage programme,1,2.1,2.1
-2025,+ 2025 outage programme,2,2.7,2.8
-2025,+ 2025 outage programme,3,3.9,3.7
-2025,+ 2025 outage programme,4,1.9,3.8
-2025,+ 2025 outage programme,5,2.5,6.0
-2025,+ 2025 outage programme,6,3.3,7.8
-2025,+ 2025 outage programme,7,2.4,5.3
+2025,+ 2025 outage programme,1,2.2,2.1
+2025,+ 2025 outage programme,2,3.0,2.8
+2025,+ 2025 outage programme,3,4.1,3.7
+2025,+ 2025 outage programme,4,2.0,3.8
+2025,+ 2025 outage programme,5,2.9,6.0
+2025,+ 2025 outage programme,6,3.5,7.8
+2025,+ 2025 outage programme,7,2.6,5.3
 2025,+ 2025 outage programme,8,2.8,9.7
-2025,+ 2025 outage programme,9,6.6,12.6
-2025,+ 2025 outage programme,10,7.6,11.4
+2025,+ 2025 outage programme,9,6.8,12.6
+2025,+ 2025 outage programme,10,7.4,11.4
 2025,+ 2025 outage programme,11,6.4,9.7
 2025,+ 2025 outage programme,12,1.9,5.0
-2025,+ grid transformers,1,2.1,2.1
-2025,+ grid transformers,2,2.7,2.8
-2025,+ grid transformers,3,4.1,3.7
-2025,+ grid transformers,4,1.9,3.8
-2025,+ grid transformers,5,2.6,6.0
-2025,+ grid transformers,6,3.4,7.8
-2025,+ grid transformers,7,2.5,5.3
+2025,+ grid transformers,1,2.2,2.1
+2025,+ grid transformers,2,3.1,2.8
+2025,+ grid transformers,3,4.3,3.7
+2025,+ grid transformers,4,2.0,3.8
+2025,+ grid transformers,5,3.0,6.0
+2025,+ grid transformers,6,3.6,7.8
+2025,+ grid transformers,7,2.7,5.3
 2025,+ grid transformers,8,3.0,9.7
-2025,+ grid transformers,9,6.9,12.6
-2025,+ grid transformers,10,8.2,11.4
+2025,+ grid transformers,9,7.2,12.6
+2025,+ grid transformers,10,8.0,11.4
 2025,+ grid transformers,11,6.6,9.7
 2025,+ grid transformers,12,2.0,5.0
-2025,+ uncontrollable farms stay on,1,2.1,2.1
-2025,+ uncontrollable farms stay on,2,2.8,2.8
-2025,+ uncontrollable farms stay on,3,4.1,3.7
-2025,+ uncontrollable farms stay on,4,1.9,3.8
-2025,+ uncontrollable farms stay on,5,2.6,6.0
-2025,+ uncontrollable farms stay on,6,3.4,7.8
-2025,+ uncontrollable farms stay on,7,2.5,5.3
+2025,+ uncontrollable farms stay on,1,2.2,2.1
+2025,+ uncontrollable farms stay on,2,3.1,2.8
+2025,+ uncontrollable farms stay on,3,4.3,3.7
+2025,+ uncontrollable farms stay on,4,2.1,3.8
+2025,+ uncontrollable farms stay on,5,2.8,6.0
+2025,+ uncontrollable farms stay on,6,3.6,7.8
+2025,+ uncontrollable farms stay on,7,2.7,5.3
 2025,+ uncontrollable farms stay on,8,3.0,9.7
-2025,+ uncontrollable farms stay on,9,6.9,12.6
-2025,+ uncontrollable farms stay on,10,8.3,11.4
+2025,+ uncontrollable farms stay on,9,7.2,12.6
+2025,+ uncontrollable farms stay on,10,8.1,11.4
 2025,+ uncontrollable farms stay on,11,6.6,9.7
 2025,+ uncontrollable farms stay on,12,2.0,5.0
 2025,+ cross-border 110 kV ties at zero flow,1,2.2,2.1
-2025,+ cross-border 110 kV ties at zero flow,2,2.7,2.8
-2025,+ cross-border 110 kV ties at zero flow,3,4.6,3.7
-2025,+ cross-border 110 kV ties at zero flow,4,1.5,3.8
-2025,+ cross-border 110 kV ties at zero flow,5,3.2,6.0
-2025,+ cross-border 110 kV ties at zero flow,6,4.7,7.8
-2025,+ cross-border 110 kV ties at zero flow,7,3.0,5.3
-2025,+ cross-border 110 kV ties at zero flow,8,3.4,9.7
-2025,+ cross-border 110 kV ties at zero flow,9,8.6,12.6
-2025,+ cross-border 110 kV ties at zero flow,10,7.8,11.4
+2025,+ cross-border 110 kV ties at zero flow,2,3.0,2.8
+2025,+ cross-border 110 kV ties at zero flow,3,4.8,3.7
+2025,+ cross-border 110 kV ties at zero flow,4,1.6,3.8
+2025,+ cross-border 110 kV ties at zero flow,5,3.4,6.0
+2025,+ cross-border 110 kV ties at zero flow,6,4.9,7.8
+2025,+ cross-border 110 kV ties at zero flow,7,3.2,5.3
+2025,+ cross-border 110 kV ties at zero flow,8,3.5,9.7
+2025,+ cross-border 110 kV ties at zero flow,9,8.9,12.6
+2025,+ cross-border 110 kV ties at zero flow,10,7.6,11.4
 2025,+ cross-border 110 kV ties at zero flow,11,7.3,9.7
 2025,+ cross-border 110 kV ties at zero flow,12,2.2,5.0
 2021,Full model,1,1.5,2.9
@@ -155,27 +155,39 @@ year,run,month,model_pct,recorded_pct
 2025,"Full model, intact network",10,3.7,11.4
 2025,"Full model, intact network",11,3.3,9.7
 2025,"Full model, intact network",12,1.7,5.0
-2025,"Full model, post-contingency limit 100% of rating",1,2.9,2.1
-2025,"Full model, post-contingency limit 100% of rating",2,4.2,2.8
-2025,"Full model, post-contingency limit 100% of rating",3,6.6,3.7
-2025,"Full model, post-contingency limit 100% of rating",4,2.3,3.8
-2025,"Full model, post-contingency limit 100% of rating",5,5.3,6.0
-2025,"Full model, post-contingency limit 100% of rating",6,5.8,7.8
-2025,"Full model, post-contingency limit 100% of rating",7,3.9,5.3
-2025,"Full model, post-contingency limit 100% of rating",8,5.0,9.7
-2025,"Full model, post-contingency limit 100% of rating",9,11.3,12.6
-2025,"Full model, post-contingency limit 100% of rating",10,11.6,11.4
+2025,"Full model, post-contingency limit 100% of rating",1,3.0,2.1
+2025,"Full model, post-contingency limit 100% of rating",2,4.6,2.8
+2025,"Full model, post-contingency limit 100% of rating",3,6.8,3.7
+2025,"Full model, post-contingency limit 100% of rating",4,2.4,3.8
+2025,"Full model, post-contingency limit 100% of rating",5,5.8,6.0
+2025,"Full model, post-contingency limit 100% of rating",6,6.1,7.8
+2025,"Full model, post-contingency limit 100% of rating",7,4.2,5.3
+2025,"Full model, post-contingency limit 100% of rating",8,5.1,9.7
+2025,"Full model, post-contingency limit 100% of rating",9,11.7,12.6
+2025,"Full model, post-contingency limit 100% of rating",10,11.4,11.4
 2025,"Full model, post-contingency limit 100% of rating",11,10.8,9.7
 2025,"Full model, post-contingency limit 100% of rating",12,3.8,5.0
 2025,"Full model, cuts by constraint group",1,2.3,2.1
-2025,"Full model, cuts by constraint group",2,2.9,2.8
-2025,"Full model, cuts by constraint group",3,5.0,3.7
-2025,"Full model, cuts by constraint group",4,1.6,3.8
-2025,"Full model, cuts by constraint group",5,3.7,6.0
-2025,"Full model, cuts by constraint group",6,4.7,7.8
-2025,"Full model, cuts by constraint group",7,3.1,5.3
+2025,"Full model, cuts by constraint group",2,3.2,2.8
+2025,"Full model, cuts by constraint group",3,5.1,3.7
+2025,"Full model, cuts by constraint group",4,1.7,3.8
+2025,"Full model, cuts by constraint group",5,4.0,6.0
+2025,"Full model, cuts by constraint group",6,5.0,7.8
+2025,"Full model, cuts by constraint group",7,3.3,5.3
 2025,"Full model, cuts by constraint group",8,3.7,9.7
-2025,"Full model, cuts by constraint group",9,9.1,12.6
-2025,"Full model, cuts by constraint group",10,8.7,11.4
+2025,"Full model, cuts by constraint group",9,9.5,12.6
+2025,"Full model, cuts by constraint group",10,8.5,11.4
 2025,"Full model, cuts by constraint group",11,8.3,9.7
 2025,"Full model, cuts by constraint group",12,2.6,5.0
+2025,"Full model, EirGrid's published groups",1,2.3,2.1
+2025,"Full model, EirGrid's published groups",2,3.2,2.8
+2025,"Full model, EirGrid's published groups",3,5.1,3.7
+2025,"Full model, EirGrid's published groups",4,1.7,3.8
+2025,"Full model, EirGrid's published groups",5,4.0,6.0
+2025,"Full model, EirGrid's published groups",6,5.0,7.8
+2025,"Full model, EirGrid's published groups",7,3.3,5.3
+2025,"Full model, EirGrid's published groups",8,3.7,9.7
+2025,"Full model, EirGrid's published groups",9,9.5,12.6
+2025,"Full model, EirGrid's published groups",10,8.5,11.4
+2025,"Full model, EirGrid's published groups",11,8.3,9.7
+2025,"Full model, EirGrid's published groups",12,2.6,5.0

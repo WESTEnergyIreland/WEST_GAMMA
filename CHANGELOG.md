@@ -3,6 +3,20 @@
 Handover record of changes to `DemonstratorV2.py` and its data builder `build_all_island_dd.py`.
 The full methodology is in `Technical_Briefing_README.docx`.
 
+## Nodal model: midlands outages corrected: 23 December 2026
+
+Branch `nodal-transmission-model`. `Gamma.py` is not affected.
+- `outages.py`: Knockdrin-Thornsberry, Knockdrin-Timahoe and Maynooth-Timahoe (2025) were not matched and now map to the Derryiron-Thornsberry and Maynooth-Derryiron circuits. Cushaling-Portlaoise was placed on Newbridge-Portlaoise and is now on Philipstown-Portlaoise. Matched outage days in 2025: 88.6% before, 91.9% now.
+- `dispatch.py`: new option `published`, which uses the membership in EirGrid's Wind Dispatch Tool Constraint Group Overview. It is a sensitivity and is off by default.
+
+| IE wind constraint 2025, % of available | Recorded | Before | Now |
+|---|---|---|---|
+| All IE wind | 6.68 | 4.63 | 4.75 |
+| MID, controllable wind | 12.0 | 3.3 | 4.0 |
+| Sensitivity: 100% post-contingency limit, all IE wind | 6.68 | 6.3 | 6.49 |
+
+The other zones and 2021 to 2024 are unchanged at the precision reported.
+
 ## Optional nodal transmission model: 23 December 2026
 
 Branch `nodal-transmission-model`. New folder `analysis/nodal/`, tables in `analysis/output/nodal/` and `tests/test_nodal.py`. `Gamma.py` does not call it, so no existing Gamma result changes.

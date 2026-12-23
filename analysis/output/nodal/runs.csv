@@ -1,16 +1,17 @@
 year,run,model_pct,recorded_pct,daily_correlation,overload_left_gwh,hours_failed
-2025,+ only committed units redispatch (full model),4.63,6.682,0.84,14.745,0
+2025,+ only committed units redispatch (full model),4.748,6.682,0.841,15.589,0
 2025,Trial set-up,1.445,6.682,0.657,0.0,0
 2025,"+ recorded trade, hydro, curtailment and minimum units",0.687,6.682,0.769,0.0,0
 2025,+ ERA5 wind at each farm,2.229,6.682,0.757,0.0,0
-2025,+ 2025 outage programme,3.809,6.682,0.851,84.966,0
-2025,+ grid transformers,3.98,6.682,0.848,86.099,0
-2025,+ uncontrollable farms stay on,4.0,6.682,0.847,86.341,0
-2025,+ cross-border 110 kV ties at zero flow,4.382,6.682,0.85,13.683,0
+2025,+ 2025 outage programme,3.93,6.682,0.848,102.113,0
+2025,+ grid transformers,4.103,6.682,0.846,105.413,0
+2025,+ uncontrollable farms stay on,4.116,6.682,0.846,103.338,0
+2025,+ cross-border 110 kV ties at zero flow,4.505,6.682,0.849,14.101,0
 2021,Full model,1.969,4.464,0.818,0.061,0
 2022,Full model,3.298,4.823,0.798,5.433,0
 2023,Full model,2.855,4.2,0.713,5.918,0
 2024,Full model,2.737,5.119,0.656,0.0,0
 2025,"Full model, intact network",2.632,6.682,0.773,0.0,0
-2025,"Full model, post-contingency limit 100% of rating",6.335,6.682,0.857,34.541,0
-2025,"Full model, cuts by constraint group",4.784,6.682,0.842,15.152,0
+2025,"Full model, post-contingency limit 100% of rating",6.489,6.682,0.857,35.541,0
+2025,"Full model, cuts by constraint group",4.892,6.682,0.841,16.115,0
+2025,"Full model, EirGrid's published groups",4.903,6.682,0.841,16.103,0

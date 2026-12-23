@@ -1,4 +1,4 @@
-"""Nodal model against recorded IE wind constraint: the 2025 step-by-step build-up, 2021 to 2025, and three sensitivities.
+"""Nodal model against recorded IE wind constraint: the 2025 step-by-step build-up, 2021 to 2025, and four sensitivities.
 
 Usage: python analysis/nodal/validate.py        (about 20 minutes on four cores; needs fetch.py 2021 2022 2023 2024 2025)
 Writes analysis/output/nodal/{runs,zones,months,circuits}.csv.
@@ -30,6 +30,7 @@ def jobs():
     yield 2025, "Full model, intact network", Options(outages=False)
     yield 2025, "Full model, post-contingency limit 100% of rating", Options(n1_limit=1.0)
     yield 2025, "Full model, cuts by constraint group", Options(group=0.5)
+    yield 2025, "Full model, EirGrid's published groups", Options(group=0.5, published=True)
 
 
 def recorded_zones(year):

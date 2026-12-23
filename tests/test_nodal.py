@@ -70,3 +70,13 @@ def test_outage_names():
     m.key = pd.Series(["ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHOO", "FOXTROT"], m.key.index)
     assert m.match("110kV FEEDER - CHARLIE 110-FOXTROT 110-1") == [5]
     assert m.match("110kV FEEDER - CHARLIE 110-CHARLIE GIS 110-1") is None
+
+
+def test_outage_of_a_circuit_since_looped_into_a_station():
+    m = Matcher(toy())
+    m.key = pd.Series(["ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHOO", "FOXTROT"], m.key.index)
+    m.real = set(range(1, 7))
+    label = "110kV FEEDER - BRAVO 110-DELTA 110-1"
+    assert m.match(label) == [2]  # one leg of Bravo-Charlie-Delta, the higher reactance
+    m.named = {2}  # the programme lists Charlie-Delta itself, so the outage is on the other route
+    assert m.match(label) == [3]

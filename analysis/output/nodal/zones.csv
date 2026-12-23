@@ -1,5 +1,5 @@
 year,run,zone,model_pct,recorded_pct
-2025,+ only committed units redispatch (full model),MID,3.3,12.0
+2025,+ only committed units redispatch (full model),MID,4.0,12.0
 2025,+ only committed units redispatch (full model),NE,6.3,0.4
 2025,+ only committed units redispatch (full model),NW,12.2,13.0
 2025,+ only committed units redispatch (full model),SE,2.8,1.6
@@ -23,28 +23,28 @@ year,run,zone,model_pct,recorded_pct
 2025,+ ERA5 wind at each farm,SE,0.2,1.6
 2025,+ ERA5 wind at each farm,SW,0.2,1.9
 2025,+ ERA5 wind at each farm,W,5.6,10.2
-2025,+ 2025 outage programme,MID,2.9,12.0
+2025,+ 2025 outage programme,MID,3.7,12.0
 2025,+ 2025 outage programme,NE,3.3,0.4
 2025,+ 2025 outage programme,NW,8.2,13.0
 2025,+ 2025 outage programme,SE,2.1,1.6
 2025,+ 2025 outage programme,SW,0.4,1.9
 2025,+ 2025 outage programme,W,6.6,10.2
-2025,+ grid transformers,MID,2.8,12.0
+2025,+ grid transformers,MID,3.6,12.0
 2025,+ grid transformers,NE,3.4,0.4
 2025,+ grid transformers,NW,8.2,13.0
-2025,+ grid transformers,SE,2.1,1.6
+2025,+ grid transformers,SE,2.2,1.6
 2025,+ grid transformers,SW,0.9,1.9
 2025,+ grid transformers,W,6.8,10.2
-2025,+ uncontrollable farms stay on,MID,2.9,12.0
+2025,+ uncontrollable farms stay on,MID,3.6,12.0
 2025,+ uncontrollable farms stay on,NE,3.5,0.4
 2025,+ uncontrollable farms stay on,NW,10.9,13.0
-2025,+ uncontrollable farms stay on,SE,2.2,1.6
+2025,+ uncontrollable farms stay on,SE,2.3,1.6
 2025,+ uncontrollable farms stay on,SW,0.9,1.9
-2025,+ uncontrollable farms stay on,W,7.2,10.2
-2025,+ cross-border 110 kV ties at zero flow,MID,3.0,12.0
+2025,+ uncontrollable farms stay on,W,7.1,10.2
+2025,+ cross-border 110 kV ties at zero flow,MID,3.8,12.0
 2025,+ cross-border 110 kV ties at zero flow,NE,5.8,0.4
 2025,+ cross-border 110 kV ties at zero flow,NW,11.5,13.0
-2025,+ cross-border 110 kV ties at zero flow,SE,2.4,1.6
+2025,+ cross-border 110 kV ties at zero flow,SE,2.5,1.6
 2025,+ cross-border 110 kV ties at zero flow,SW,0.9,1.9
 2025,+ cross-border 110 kV ties at zero flow,W,8.0,10.2
 2021,Full model,MID,0.4,0.9
@@ -77,15 +77,21 @@ year,run,zone,model_pct,recorded_pct
 2025,"Full model, intact network",SE,0.3,1.6
 2025,"Full model, intact network",SW,0.3,1.9
 2025,"Full model, intact network",W,6.8,10.2
-2025,"Full model, post-contingency limit 100% of rating",MID,4.7,12.0
-2025,"Full model, post-contingency limit 100% of rating",NE,8.2,0.4
+2025,"Full model, post-contingency limit 100% of rating",MID,5.6,12.0
+2025,"Full model, post-contingency limit 100% of rating",NE,8.3,0.4
 2025,"Full model, post-contingency limit 100% of rating",NW,16.9,13.0
-2025,"Full model, post-contingency limit 100% of rating",SE,4.5,1.6
-2025,"Full model, post-contingency limit 100% of rating",SW,2.1,1.9
-2025,"Full model, post-contingency limit 100% of rating",W,10.1,10.2
-2025,"Full model, cuts by constraint group",MID,3.6,12.0
+2025,"Full model, post-contingency limit 100% of rating",SE,4.6,1.6
+2025,"Full model, post-contingency limit 100% of rating",SW,2.2,1.9
+2025,"Full model, post-contingency limit 100% of rating",W,10.0,10.2
+2025,"Full model, cuts by constraint group",MID,4.1,12.0
 2025,"Full model, cuts by constraint group",NE,5.3,0.4
-2025,"Full model, cuts by constraint group",NW,13.1,13.0
-2025,"Full model, cuts by constraint group",SE,2.7,1.6
+2025,"Full model, cuts by constraint group",NW,13.2,13.0
+2025,"Full model, cuts by constraint group",SE,2.8,1.6
 2025,"Full model, cuts by constraint group",SW,1.3,1.9
 2025,"Full model, cuts by constraint group",W,8.1,10.2
+2025,"Full model, EirGrid's published groups",MID,4.1,12.0
+2025,"Full model, EirGrid's published groups",NE,5.3,0.4
+2025,"Full model, EirGrid's published groups",NW,13.2,13.0
+2025,"Full model, EirGrid's published groups",SE,2.8,1.6
+2025,"Full model, EirGrid's published groups",SW,1.3,1.9
+2025,"Full model, EirGrid's published groups",W,8.1,10.2

@@ -18,7 +18,7 @@ from scipy.optimize import linprog
 
 import sites
 from fetch import CACHE
-from network import Case, Grid
+from network import Case, Grid, norm
 from outages import circuit_outages
 
 INPUTS = CACHE.parent
@@ -27,6 +27,24 @@ SHED = 20.0  # MW of cut worth accepting per MW of overload: farms with a shift 
 
 # assumed merit order of the IE combined cycles, most efficient first; everything else runs after them
 MERIT = ["WHITEGATE", "AGH_CCGT", "GI CCGT", "DUBLIN_BAY_P", "BS_HUNTSTOWN", "PBEGG", "HUNT_CT", "HUNT_ST", "TYNAGH"]
+# Intact-network constraint groups that span more than one zone or station, from the Wind Dispatch Tool Constraint Group
+# Overview (EirGrid and SONI, 1 February 2024), by the circuit they protect
+_WEST = ("Ardnacrusha, Booltiagh, Buffy, Castlebar, Cauteen, Corderry, Cunghill, Dallow, Dalton, Derrybrien, Garvagh, "
+         "Glenree, Ikerrin, Kill Hill, Knockalough, Lisheen, Moneypoint, Moy, Rathkeale, Salthill, Sliabh Bawn, "
+         "Slieve Callan, Sligo, Srahnakilly, Tawnaghmore, Thurles, Tullabrack, Uggool")
+_MAYO = "Castlebar, Cunghill, Dalton, Glenree, Moy, Srahnakilly, Tawnaghmore"
+_DONEGAL = ("Ardnagappary, Binbane, Cath Fall, Corderry, Cunghill, Garvagh, Glenree, Lenalea, Meentycat, Moy, Mulreavy, "
+            "Sligo, Sorne Hill, Tawnaghmore, Trillick")
+PUBLISHED = {
+    ("LANESBORO", "MULLINGAR"): _WEST,
+    ("SHANNONBRIDG", "MAYNOOTH"): _WEST + ", Ardnagappary, Athea, Ballylickey, Bandon, Barrymore, Binbane, Boggeragh, "
+    "Carrigdangan, Cath Fall, Charleville, Clahane, Cloghboola, Coolnanoonagh, Coomagearlaghy, Coomataggart, Cordal, "
+    "Dromada, Dunmanway, Garrow, Glanlee, Glenlara, Kilpaddoge, Knockacummer, Knockearagh, Lenalea, Macroom, Meentycat, "
+    "Midleton, Mulreavy, Oughtragh, Reamore, Sorne Hill, Tobertoreen, Tralee, Trien, Trillick",
+    ("FLAGFORD", "SLIGO"): _DONEGAL,
+    ("ARVA", "CARRICK"): _DONEGAL + ", Castlebar, Dalton, Sliabh Bawn, Srahnakilly",
+    ("CASTLEBAR", "CLOON"): _MAYO,
+    ("CASHLA", "DALTON"): _MAYO}
 HEADROOM = 700.0  # MW above expected thermal output, about the largest single infeed plus regulation
 PST_RANGE = np.deg2rad(30)
 # 110 kV circuits uprated during 2025 (EirGrid Transmission Outage Programme 2026 overview): ends, then the date from
@@ -50,6 +68,7 @@ class Options:
     ties: str = "open"          # 110 kV phase-shifter ties to Northern Ireland: "open" (scheduled at zero flow) or "free"
     group: float | None = None  # EirGrid-style groups: cut pro rata all farms with at least this share of the largest
     #                             shift factor; None = least-cut redispatch
+    published: bool = False     # with `group`: use EirGrid's published membership for the circuits in PUBLISHED
     days: tuple | None = None   # restrict to these days of the year (0-based)
 
 
@@ -227,6 +246,18 @@ def _day(y, day):
     cut_sum = np.zeros(nf)
     avail_sum = np.zeros(nf)
 
+    station = fm.bus.map(fl.case.bus.name).map(norm)
+
+    @lru_cache(None)
+    def listed(m):
+        """Farms in EirGrid's published group for a circuit, or None where it has none."""
+        name = grid.names[grid.mon[m]]
+        for ends, members in PUBLISHED.items():
+            if all(e in name for e in ends):
+                keys = [norm(x) for x in members.split(", ")]
+                return np.array([any(s.startswith(k[:8]) for k in keys) for s in station])
+        return None
+
     for k, r in enumerate(hours.itertuples()):
         base = np.zeros(n)
 
@@ -292,7 +323,8 @@ def _day(y, day):
             if opt.group is None:
                 G, top = np.eye(nf)[:, movable > 0], movable[movable > 0]
             else:
-                G = _groups([p[0] for p in pairs], movable, nf, th.pmax.values, opt.group)
+                G = _groups([p[0] for p in pairs], movable, nf, th.pmax.values, opt.group,
+                            [listed(m) for m, _, _ in q] if opt.published else None)
                 if surplus:
                     G = np.c_[G, movable]  # surplus is shared by all farms
                 top = np.ones(G.shape[1])
@@ -335,14 +367,16 @@ def _day(y, day):
     return rows, cut_sum, avail_sum, binds
 
 
-def _groups(limits, movable, nf, thermal, threshold):
+def _groups(limits, movable, nf, thermal, threshold, known=None):
     """One constraint group per active limit, as in the Wind Dispatch Tool: every controllable farm whose shift factor,
     against plant elsewhere, is at least `threshold` of the largest is cut by the same fraction of its output."""
     groups = []
-    for a in limits:
+    for k, a in enumerate(limits):
         e = a[:nf] - a[nf:nf + len(thermal)] @ thermal / thermal.sum()
         e = np.where(movable > 0, e, 0)
         member = (e >= max(threshold * e.max(initial=0), 1 / SHED))
+        if known and known[k] is not None:
+            member = known[k] & (e > 0)
         if member.any():
             groups.append(np.where(member, movable, 0))
     return np.unique(np.array(groups), axis=0).T if groups else np.zeros((nf, 0))
