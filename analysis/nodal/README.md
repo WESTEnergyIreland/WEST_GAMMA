@@ -66,7 +66,7 @@ Assumptions that are ours, not EirGrid's: the thermal merit order, 700 MW of hea
 
 ```
 pip install fsspec h5py aiohttp                              # only for the ERA5 download
-python analysis/nodal/fetch.py 2021 2022 2023 2024 2025      # about 250 MB kept in Data_inputs/nodal_cache/ (not committed)
+python analysis/nodal/fetch.py 2021 2022 2023 2024 2025      # about 160 MB kept in Data_inputs/nodal_cache/ (not committed)
 python analysis/nodal/validate.py                            # tables in analysis/output/nodal/
 ```
 
