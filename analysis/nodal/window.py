@@ -1,7 +1,7 @@
 """Station-by-station test, 24 October to 30 November 2026: SEMO's availability for each farm in place of the weather, the
-published outages of those days, and the constraint each farm was actually instructed.
+outages that SEMO listed on those days, and the constraint each farm was actually instructed.
 
-Usage: python analysis/nodal/window.py        (about four minutes; needs fetch.py 2026, then semo.py FOLDER)
+Usage: python analysis/nodal/window.py        (about six minutes; needs fetch.py 2026, then semo.py FOLDER)
 Writes analysis/output/nodal/{window_runs,window_stations}.csv.
 """
 from pathlib import Path
@@ -14,6 +14,7 @@ OUT = INPUTS.parent / "analysis" / "output" / "nodal"
 SEEN = str(CACHE / "observed_2026.pkl")
 RUNS = [("Assumed merit order", Options(observed=SEEN, plant=False)),
         ("Metered power stations", Options(observed=SEEN)),
+        ("Metered power stations, EirGrid's annual outage programme", Options(observed=SEEN, breakers=False)),
         ("Metered power stations, intact network", Options(observed=SEEN, outages=False)),
         ("Metered power stations, post-contingency limit 100% of rating", Options(observed=SEEN, n1_limit=1.0)),
         ("Metered power stations, EirGrid's published groups", Options(observed=SEEN, group=0.5, published=True))]

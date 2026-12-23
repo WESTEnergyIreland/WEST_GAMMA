@@ -78,11 +78,17 @@ class Case:
 
 
 class Grid:
-    """DC network of `case` with the branch indices in `out` switched off."""
+    """DC network of `case` with the branch indices in `out` switched off, and a standby transformer switched in where
+    another at its station is out."""
 
     def __init__(self, case, out=(), transformers=True):
         bus, br = case.bus, case.branch.copy()
         br.loc[list(out), "st"] = 0
+        # the study case holds one Corduff transformer on hot standby behind an open coupler to a bus named CORDUFF HOT
+        name, lost = br.f.map(bus.name), br.loc[list(out)]
+        for i in br.index[(br.st == 0) & (br.kind == "line") & br.t.map(bus.name).str.endswith(" HOT")]:
+            if (lost.kind.eq("trafo3") & lost.f.map(bus.name).str.startswith(name[i])).any():
+                br.loc[i, "st"] = 1
         live = bus.ide != 4
         br = br[(br.st == 1) & br.f.map(live) & br.t.map(live)]
         x = np.where(br.x.abs() < MIN_X, MIN_X, br.x)

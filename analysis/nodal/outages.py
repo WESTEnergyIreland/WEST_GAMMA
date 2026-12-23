@@ -10,6 +10,10 @@ from network import norm
 # Derryiron was rebuilt in 2025 (EirGrid CP1272). Its Thornsberry and Maynooth circuits were joined at a temporary tee and
 # now pass Timahoe and Knockdrin, which the end-2024 case does not have. Each is mapped back to Derryiron.
 REBUILT = {"TIMAHOE": "DERRYIRON", "KNOCKDRIN": "DERRYIRON"}
+# Stations built into a circuit since the study case, which has the through circuit: the breaker at the known end opens it.
+# Woodland to Maynooth is the other way round: the study case already has Kellystown in it.
+LOOPED_IN = {("NEW", "BRA"): "PLS", ("PLS", "BRA"): "NEW", ("CRD", "KLP"): "KBY", ("KBY", "KLP"): "CRD",
+             ("WOO", "MAY"): "KTN"}
 ALIAS = {"CATHALEENSFALL": "CATHFALL", "CARRICKONSHANNON": "CARRICKONSH"}
 
 
@@ -165,3 +169,41 @@ def circuit_outages(path, case):
     df["branches"] = [matcher.match(x.strip()) for x in df["Feeder ID"]]
     df["days"] = (df.Finish - df.Start).dt.days + 1
     return df[["Feeder ID", "Start", "Finish", "days", "branches"]].reset_index(drop=True)
+
+
+BREAKER = re.compile(r"([A-Z]{3})([124])(?:T([12456]\d)(\d)|([A-Z]{2}[A-Z_])(\d))ICBK$")
+
+
+def breaker_outages(table, case, codes):
+    """Branches out of service for each breaker in SEMO's daily list (semo.breakers): a feeder breaker opens the section
+    of its circuit next to the station, a grid transformer's breaker the transformer. `codes` maps SEMO's three-letter
+    station codes to study-file names. None where the study network has no such circuit."""
+    matcher, bus, br = Matcher(case), case.bus, case.branch
+    volts, lower = {"1": 110.0, "2": 220.0, "4": 380.0}, {"21": (220, 110), "42": (400, 220)}
+
+    def find(name):
+        if m := re.match(r"([A-Z]{3})[123]AT(\d)_ICBK$", name):  # 275/220 kV transformers at Louth
+            return matcher.match(f"TRANSFORMER - {codes[m[1]]} 220-{codes[m[1]]} 275-AT{m[2]}") if m[1] in codes else None
+        m = BREAKER.match(name)
+        if not m or m[1] not in codes:
+            return None
+        own = codes[m[1]]
+        if m[3]:
+            if m[3] not in lower:
+                return None  # transformer to the distribution system
+            hi, lo = lower[m[3]]
+            return matcher.match(f"TRANSFORMER - {own} {hi}-{own} {lo}-T{m[3]}0{m[4]}")
+        other = codes.get(LOOPED_IN.get((m[1], m[5]), m[5]))
+        if other is None:
+            return None
+        ends, far = (set(matcher.buses(station(x), volts[m[2]])) for x in (own, other))
+        for i in matcher.hv.index:  # the circuit with this number, whichever busbar section it is on
+            if str(br.ck[i]).strip() == m[6] and (br.f[i] in ends and br.t[i] in far or br.t[i] in ends and br.f[i] in far):
+                return [i]
+        hit = matcher.path(station(own), station(other), volts[m[2]], m[6])
+        if hit is None:
+            return None
+        return [i for i in hit if br.f[i] in ends or br.t[i] in ends][:1]
+
+    found = {n: find(n) for n in table.breaker.unique()}
+    return table.assign(branches=table.breaker.map(found))

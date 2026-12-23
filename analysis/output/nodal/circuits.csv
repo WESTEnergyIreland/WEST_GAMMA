@@ -10,130 +10,130 @@ year,run,circuit,on_loss_of,hours_binding
 2025,Trial set-up,CORDUFF - FINGLAS 220,CORDUFFB - FINGLAS220B 220,40
 2025,Trial set-up,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,39
 2025,Trial set-up,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,36
-2025,Trial set-up,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,30
 2025,Trial set-up,CORRACLASSY - ENNK_PST 110,LETTERKENNY - STRA_PST 110,25
-2025,Trial set-up,DERRYIRON - DERRYIRON 110,CUSHALING - MOUNT LUCAS 110,23
 2025,Trial set-up,CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,15
-2025,"+ recorded trade, hydro, curtailment and minimum units",LETTERKENNY - STRA_PST 110,CATH_FALL - CORRACLASSY 110,883
-2025,"+ recorded trade, hydro, curtailment and minimum units",POOLBEG SOUT - CKMN_PST 220,intact,733
+2025,Trial set-up,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,14
+2025,Trial set-up,CORRACLASSY - ENNK_PST 110,STRA_PST - STRA_PST 110,12
+2025,"+ recorded trade, hydro, curtailment and minimum units",LETTERKENNY - STRA_PST 110,CATH_FALL - CORRACLASSY 110,882
+2025,"+ recorded trade, hydro, curtailment and minimum units",POOLBEG SOUT - CKMN_PST 220,intact,730
 2025,"+ recorded trade, hydro, curtailment and minimum units",DROMORE - ENNISKIL 110,DROMORE - ENNISKIL 110,582
 2025,"+ recorded trade, hydro, curtailment and minimum units",MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,496
-2025,"+ recorded trade, hydro, curtailment and minimum units",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,299
+2025,"+ recorded trade, hydro, curtailment and minimum units",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,298
 2025,"+ recorded trade, hydro, curtailment and minimum units",CUSHALING - NEWBRIDGE 110,MOUNT LUCAS - THORNSBERRY 110,291
-2025,"+ recorded trade, hydro, curtailment and minimum units",DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,264
 2025,"+ recorded trade, hydro, curtailment and minimum units",CORRACLASSY - ENNK_PST 110,CORRACLASSY - GORTAWEE 110,263
-2025,"+ recorded trade, hydro, curtailment and minimum units",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,256
-2025,"+ recorded trade, hydro, curtailment and minimum units",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,158
+2025,"+ recorded trade, hydro, curtailment and minimum units",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,257
+2025,"+ recorded trade, hydro, curtailment and minimum units",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,153
 2025,"+ recorded trade, hydro, curtailment and minimum units",MAYNOOTH A - DERRYIRON 110,DERRYIRON - KINNEGAD 110,146
-2025,"+ recorded trade, hydro, curtailment and minimum units",CLONEE - WOODLAND 220,CORDUFFB - WOODLAND 220,115
+2025,"+ recorded trade, hydro, curtailment and minimum units",DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,118
+2025,"+ recorded trade, hydro, curtailment and minimum units",CLONEE - WOODLAND 220,CORDUFFB - WOODLAND 220,116
+2025,"+ recorded trade, hydro, curtailment and minimum units",MAYNOOTH A - TIMAHOE 110,DERRYIRON - KINNEGAD 110,83
 2025,"+ recorded trade, hydro, curtailment and minimum units",CORRACLASSY - ENNK_PST 110,STRABANE - STRA_PST 110,57
-2025,"+ recorded trade, hydro, curtailment and minimum units",CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,49
-2025,"+ recorded trade, hydro, curtailment and minimum units",CORRACLASSY - ENNK_PST 110,CATH_FALL - CORRACLASSY 110,44
-2025,+ ERA5 wind at each farm,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1813
-2025,+ ERA5 wind at each farm,LETTERKENNY - STRA_PST 110,CATH_FALL - CORRACLASSY 110,1530
-2025,+ ERA5 wind at each farm,POOLBEG SOUT - CKMN_PST 220,intact,1112
+2025,"+ recorded trade, hydro, curtailment and minimum units",CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,50
+2025,+ ERA5 wind at each farm,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1812
+2025,+ ERA5 wind at each farm,LETTERKENNY - STRA_PST 110,CATH_FALL - CORRACLASSY 110,1533
+2025,+ ERA5 wind at each farm,POOLBEG SOUT - CKMN_PST 220,intact,1111
 2025,+ ERA5 wind at each farm,CORRACLASSY - ENNK_PST 110,CORRACLASSY - GORTAWEE 110,831
-2025,+ ERA5 wind at each farm,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,816
-2025,+ ERA5 wind at each farm,DROMORE - ENNISKIL 110,DROMORE - ENNISKIL 110,588
-2025,+ ERA5 wind at each farm,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,564
-2025,+ ERA5 wind at each farm,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,480
-2025,+ ERA5 wind at each farm,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,453
+2025,+ ERA5 wind at each farm,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,814
+2025,+ ERA5 wind at each farm,DROMORE - ENNISKIL 110,DROMORE - ENNISKIL 110,587
+2025,+ ERA5 wind at each farm,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,553
+2025,+ ERA5 wind at each farm,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,454
 2025,+ ERA5 wind at each farm,CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,371
-2025,+ ERA5 wind at each farm,CUSHALING - NEWBRIDGE 110,MOUNT LUCAS - THORNSBERRY 110,316
+2025,+ ERA5 wind at each farm,CUSHALING - NEWBRIDGE 110,MOUNT LUCAS - THORNSBERRY 110,315
+2025,+ ERA5 wind at each farm,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,244
 2025,+ ERA5 wind at each farm,MAYNOOTH A - DERRYIRON 110,DERRYIRON - KINNEGAD 110,239
 2025,+ ERA5 wind at each farm,CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,205
-2025,+ ERA5 wind at each farm,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,195
+2025,+ ERA5 wind at each farm,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,192
 2025,+ ERA5 wind at each farm,CATH_FALL - CLOGHER 110,CLOGHER - CATH FALL 110,148
 2025,+ 2025 outage programme,LETTERKENNY - STRA_PST 110,CATH_FALL - CORRACLASSY 110,1348
 2025,+ 2025 outage programme,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1200
 2025,+ 2025 outage programme,POOLBEG SOUT - CKMN_PST 220,intact,1187
-2025,+ 2025 outage programme,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1062
+2025,+ 2025 outage programme,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1020
 2025,+ 2025 outage programme,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,909
 2025,+ 2025 outage programme,DROMORE - ENNISKIL 110,DROMORE - ENNISKIL 110,745
 2025,+ 2025 outage programme,THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,717
 2025,+ 2025 outage programme,CORRACLASSY - ENNK_PST 110,CORRACLASSY - GORTAWEE 110,583
-2025,+ 2025 outage programme,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,578
+2025,+ 2025 outage programme,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,579
 2025,+ 2025 outage programme,GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,456
 2025,+ 2025 outage programme,CUSHALING - NEWBRIDGE 110,RINAWADE - DUNFIR_T 110,454
 2025,+ 2025 outage programme,CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,391
 2025,+ 2025 outage programme,MAYNOOTH B - RINAWADE 110,CUSHALING - NEWBRIDGE 110,327
-2025,+ 2025 outage programme,DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,316
+2025,+ 2025 outage programme,DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,317
 2025,+ 2025 outage programme,CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,299
 2025,+ grid transformers,LETTERKENNY - STRA_PST 110,CATH_FALL - CORRACLASSY 110,1341
 2025,+ grid transformers,POOLBEG SOUT - CKMN_PST 220,intact,1231
 2025,+ grid transformers,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1200
-2025,+ grid transformers,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1070
+2025,+ grid transformers,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1028
 2025,+ grid transformers,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,909
 2025,+ grid transformers,DROMORE - ENNISKIL 110,DROMORE - ENNISKIL 110,770
 2025,+ grid transformers,THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,727
-2025,+ grid transformers,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,636
+2025,+ grid transformers,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,637
 2025,+ grid transformers,CORRACLASSY - ENNK_PST 110,CORRACLASSY - GORTAWEE 110,530
 2025,+ grid transformers,GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,456
 2025,+ grid transformers,CUSHALING - NEWBRIDGE 110,RINAWADE - DUNFIR_T 110,456
 2025,+ grid transformers,CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,368
 2025,+ grid transformers,MAYNOOTH B - RINAWADE 110,CUSHALING - NEWBRIDGE 110,332
 2025,+ grid transformers,CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,314
-2025,+ grid transformers,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,305
+2025,+ grid transformers,DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,306
 2025,+ uncontrollable farms stay on,LETTERKENNY - STRA_PST 110,CATH_FALL - CORRACLASSY 110,1356
 2025,+ uncontrollable farms stay on,POOLBEG SOUT - CKMN_PST 220,intact,1212
 2025,+ uncontrollable farms stay on,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1204
-2025,+ uncontrollable farms stay on,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1070
+2025,+ uncontrollable farms stay on,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1028
 2025,+ uncontrollable farms stay on,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,908
-2025,+ uncontrollable farms stay on,DROMORE - ENNISKIL 110,DROMORE - ENNISKIL 110,783
+2025,+ uncontrollable farms stay on,DROMORE - ENNISKIL 110,DROMORE - ENNISKIL 110,784
 2025,+ uncontrollable farms stay on,THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,726
-2025,+ uncontrollable farms stay on,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,661
-2025,+ uncontrollable farms stay on,CORRACLASSY - ENNK_PST 110,CORRACLASSY - GORTAWEE 110,529
+2025,+ uncontrollable farms stay on,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,662
+2025,+ uncontrollable farms stay on,CORRACLASSY - ENNK_PST 110,CORRACLASSY - GORTAWEE 110,528
 2025,+ uncontrollable farms stay on,GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,456
 2025,+ uncontrollable farms stay on,CUSHALING - NEWBRIDGE 110,RINAWADE - DUNFIR_T 110,456
 2025,+ uncontrollable farms stay on,CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,362
 2025,+ uncontrollable farms stay on,MAYNOOTH B - RINAWADE 110,CUSHALING - NEWBRIDGE 110,334
-2025,+ uncontrollable farms stay on,DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,305
-2025,+ uncontrollable farms stay on,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,302
+2025,+ uncontrollable farms stay on,DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,306
+2025,+ uncontrollable farms stay on,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,301
 2025,+ cross-border 110 kV ties at zero flow,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1171
-2025,+ cross-border 110 kV ties at zero flow,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1104
-2025,+ cross-border 110 kV ties at zero flow,POOLBEG SOUT - CKMN_PST 220,intact,924
+2025,+ cross-border 110 kV ties at zero flow,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1059
+2025,+ cross-border 110 kV ties at zero flow,POOLBEG SOUT - CKMN_PST 220,intact,937
 2025,+ cross-border 110 kV ties at zero flow,CLOGHER - CATH FALL 110,CATH_FALL - CLOGHER 110,681
-2025,+ cross-border 110 kV ties at zero flow,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,675
-2025,+ cross-border 110 kV ties at zero flow,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,634
+2025,+ cross-border 110 kV ties at zero flow,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,676
+2025,+ cross-border 110 kV ties at zero flow,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,636
 2025,+ cross-border 110 kV ties at zero flow,THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,550
 2025,+ cross-border 110 kV ties at zero flow,CUSHALING - NEWBRIDGE 110,RINAWADE - DUNFIR_T 110,480
 2025,+ cross-border 110 kV ties at zero flow,GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,456
+2025,+ cross-border 110 kV ties at zero flow,FLAGFORD - SLIGO 110,FLAGFORD - SRANANAGH 220,407
 2025,+ cross-border 110 kV ties at zero flow,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,398
 2025,+ cross-border 110 kV ties at zero flow,CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,389
-2025,+ cross-border 110 kV ties at zero flow,FLAGFORD - SLIGO 110,FLAGFORD - SRANANAGH 220,379
-2025,+ cross-border 110 kV ties at zero flow,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,351
-2025,+ cross-border 110 kV ties at zero flow,FLAGFORD - SLIGO 110,SRANANAGH - STAR 0,320
+2025,+ cross-border 110 kV ties at zero flow,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,346
 2025,+ cross-border 110 kV ties at zero flow,MAYNOOTH B - RINAWADE 110,CUSHALING - NEWBRIDGE 110,311
+2025,+ cross-border 110 kV ties at zero flow,FLAGFORD - SLIGO 110,SRANANAGH - STAR 0,292
 2025,+ only committed units redispatch,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1150
 2025,+ only committed units redispatch,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1019
-2025,+ only committed units redispatch,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,974
-2025,+ only committed units redispatch,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,694
+2025,+ only committed units redispatch,DERRYIRON - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,961
+2025,+ only committed units redispatch,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,695
 2025,+ only committed units redispatch,THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,653
 2025,+ only committed units redispatch,CLOGHER - CATH FALL 110,CATH_FALL - CLOGHER 110,643
-2025,+ only committed units redispatch,POOLBEG SOUT - CKMN_PST 220,intact,617
+2025,+ only committed units redispatch,POOLBEG SOUT - CKMN_PST 220,intact,621
 2025,+ only committed units redispatch,CUSHALING - NEWBRIDGE 110,RINAWADE - DUNFIR_T 110,516
 2025,+ only committed units redispatch,GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,456
-2025,+ only committed units redispatch,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,419
-2025,+ only committed units redispatch,CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,379
-2025,+ only committed units redispatch,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,378
-2025,+ only committed units redispatch,FLAGFORD - SLIGO 110,FLAGFORD - SRANANAGH 220,352
+2025,+ only committed units redispatch,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,417
+2025,+ only committed units redispatch,CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,380
+2025,+ only committed units redispatch,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,375
+2025,+ only committed units redispatch,FLAGFORD - SLIGO 110,FLAGFORD - SRANANAGH 220,375
 2025,+ only committed units redispatch,MAYNOOTH B - RINAWADE 110,CUSHALING - NEWBRIDGE 110,328
-2025,+ only committed units redispatch,FLAGFORD - SLIGO 110,SRANANAGH - STAR 0,301
+2025,+ only committed units redispatch,NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,280
 2025,+ farms only from their connection (full model),MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1162
 2025,+ farms only from their connection (full model),THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1097
-2025,+ farms only from their connection (full model),POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1038
+2025,+ farms only from their connection (full model),POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1037
 2025,+ farms only from their connection (full model),CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,954
 2025,+ farms only from their connection (full model),GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,631
-2025,+ farms only from their connection (full model),POOLBEG SOUT - CKMN_PST 220,intact,597
+2025,+ farms only from their connection (full model),POOLBEG SOUT - CKMN_PST 220,intact,596
 2025,+ farms only from their connection (full model),CUSHALING - NEWBRIDGE 110,DERRYIRON - KINNEGAD 110,527
 2025,+ farms only from their connection (full model),DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,427
-2025,+ farms only from their connection (full model),CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,419
-2025,+ farms only from their connection (full model),POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,377
+2025,+ farms only from their connection (full model),CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,417
+2025,+ farms only from their connection (full model),POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,374
 2025,+ farms only from their connection (full model),CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,341
-2025,+ farms only from their connection (full model),LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,313
-2025,+ farms only from their connection (full model),CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,294
-2025,+ farms only from their connection (full model),NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,278
-2025,+ farms only from their connection (full model),DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,268
+2025,+ farms only from their connection (full model),LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,312
+2025,+ farms only from their connection (full model),CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,293
+2025,+ farms only from their connection (full model),NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,277
+2025,+ farms only from their connection (full model),DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,267
 2021,Full model,DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,593
 2021,Full model,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,480
 2021,Full model,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,473
@@ -149,7 +149,7 @@ year,run,circuit,on_loss_of,hours_binding
 2021,Full model,CARRICK ON S - ARIGNA_T 110,FLAGFORD - SRANANAGH 220,89
 2021,Full model,CLASHAVOON - STAR 0,CLASHAVOON - KNOCKRAHA 220,81
 2021,Full model,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,81
-2022,Full model,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,837
+2022,Full model,POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,834
 2022,Full model,LANESBORO_A2 - SLIABH BAWN 110,FLAGFORD - LOUTH 220,751
 2022,Full model,FLAGFORD - SLIGO 110,SRANANAGH - STAR 0,728
 2022,Full model,POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,692
@@ -157,12 +157,12 @@ year,run,circuit,on_loss_of,hours_binding
 2022,Full model,CASHLA - DALTON_A2 110,CUNGHILL - SLIGO 110,405
 2022,Full model,CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,397
 2022,Full model,FLAGFORD - SLIGO 110,CARRICK ON S - ARIGNA_T 110,335
+2022,Full model,ARVA - CARRICK ON S 110,CORRACLASSY - GORTAWEE 110,321
 2022,Full model,BALLYVOUSKIL - STAR 0,BALLYVOUSKIL - STAR 0,317
-2022,Full model,ARVA - CARRICK ON S 110,CORRACLASSY - GORTAWEE 110,312
 2022,Full model,POOLBEG SOUT - CKMN_PST 220,intact,291
 2022,Full model,LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,170
 2022,Full model,MACROOM - CLASHAVOON 110,CLASHAVOON - KNOCKRAHA 220,163
-2022,Full model,LOUTHA - RATRUSSAN 110,ARVA - NAVAN 110,160
+2022,Full model,LOUTHA - RATRUSSAN 110,ARVA - NAVAN 110,159
 2022,Full model,CASHLA - DALTON_A2 110,BELLACORICK - MOY 110,147
 2023,Full model,MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1237
 2023,Full model,DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,884
@@ -196,91 +196,91 @@ year,run,circuit,on_loss_of,hours_binding
 2024,Full model,FLAGFORD - SLIGO 110,FLAGFORD - SRANANAGH 220,156
 2025,"Full model, intact network",MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1789
 2025,"Full model, intact network",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,962
-2025,"Full model, intact network",CUSHALING - NEWBRIDGE 110,MOUNT LUCAS - THORNSBERRY 110,890
+2025,"Full model, intact network",CUSHALING - NEWBRIDGE 110,MOUNT LUCAS - THORNSBERRY 110,909
 2025,"Full model, intact network",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,761
 2025,"Full model, intact network",FLAGFORD - SLIGO 110,SRANANAGH - STAR 0,687
-2025,"Full model, intact network",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,660
-2025,"Full model, intact network",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,630
+2025,"Full model, intact network",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,668
+2025,"Full model, intact network",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,631
 2025,"Full model, intact network",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,629
-2025,"Full model, intact network",POOLBEG SOUT - CKMN_PST 220,intact,460
+2025,"Full model, intact network",POOLBEG SOUT - CKMN_PST 220,intact,450
 2025,"Full model, intact network",CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,354
 2025,"Full model, intact network",CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,343
-2025,"Full model, intact network",LANESBORO_A2 - SLIABH BAWN 110,FLAGFORD - LOUTH 220,245
+2025,"Full model, intact network",LANESBORO_A2 - SLIABH BAWN 110,FLAGFORD - LOUTH 220,243
 2025,"Full model, intact network",BALLYVOUSKIL - STAR 0,BALLYVOUSKIL - STAR 0,232
-2025,"Full model, intact network",PLATIN - OLDBRIDGE 110,CORDUFF - GALLANSTOWN 110,227
+2025,"Full model, intact network",PLATIN - OLDBRIDGE 110,CORDUFF - GALLANSTOWN 110,226
 2025,"Full model, intact network",FLAGFORD - SLIGO 110,FLAGFORD - SRANANAGH 220,210
-2025,"Full model, post-contingency limit 100% of rating",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1946
+2025,"Full model, post-contingency limit 100% of rating",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1937
 2025,"Full model, post-contingency limit 100% of rating",THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1629
 2025,"Full model, post-contingency limit 100% of rating",MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1277
 2025,"Full model, post-contingency limit 100% of rating",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,1025
 2025,"Full model, post-contingency limit 100% of rating",GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,714
 2025,"Full model, post-contingency limit 100% of rating",CUSHALING - NEWBRIDGE 110,DERRYIRON - KINNEGAD 110,628
 2025,"Full model, post-contingency limit 100% of rating",CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,590
-2025,"Full model, post-contingency limit 100% of rating",ARKLOW - BALLYBEG 110,ARKLOW - CARRICKMINES 220,523
+2025,"Full model, post-contingency limit 100% of rating",ARKLOW - BALLYBEG 110,ARKLOW - CARRICKMINES 220,522
 2025,"Full model, post-contingency limit 100% of rating",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,494
 2025,"Full model, post-contingency limit 100% of rating",INCHICORE - IRISHTOWN 220,DUNSTOWN - MAYNOOTH A 220,489
 2025,"Full model, post-contingency limit 100% of rating",BALLYVOUSKIL - STAR 0,BALLYVOUSKIL - STAR 0,482
-2025,"Full model, post-contingency limit 100% of rating",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,408
-2025,"Full model, post-contingency limit 100% of rating",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,376
-2025,"Full model, post-contingency limit 100% of rating",LANESBORO_A1 - MULLINGAR 110,OLDSTREET - WOODLAND 380,375
-2025,"Full model, post-contingency limit 100% of rating",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,370
+2025,"Full model, post-contingency limit 100% of rating",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,407
+2025,"Full model, post-contingency limit 100% of rating",LANESBORO_A1 - MULLINGAR 110,OLDSTREET - WOODLAND 380,379
+2025,"Full model, post-contingency limit 100% of rating",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,373
+2025,"Full model, post-contingency limit 100% of rating",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,369
 2025,"Full model, cuts by constraint group",MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1128
 2025,"Full model, cuts by constraint group",THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1099
-2025,"Full model, cuts by constraint group",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1059
+2025,"Full model, cuts by constraint group",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1056
 2025,"Full model, cuts by constraint group",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,936
 2025,"Full model, cuts by constraint group",GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,622
-2025,"Full model, cuts by constraint group",POOLBEG SOUT - CKMN_PST 220,intact,615
+2025,"Full model, cuts by constraint group",POOLBEG SOUT - CKMN_PST 220,intact,620
 2025,"Full model, cuts by constraint group",CUSHALING - NEWBRIDGE 110,DERRYIRON - KINNEGAD 110,524
-2025,"Full model, cuts by constraint group",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,365
-2025,"Full model, cuts by constraint group",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,355
+2025,"Full model, cuts by constraint group",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,359
+2025,"Full model, cuts by constraint group",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,354
 2025,"Full model, cuts by constraint group",CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,337
-2025,"Full model, cuts by constraint group",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,274
-2025,"Full model, cuts by constraint group",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,274
-2025,"Full model, cuts by constraint group",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,264
+2025,"Full model, cuts by constraint group",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,273
+2025,"Full model, cuts by constraint group",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,273
+2025,"Full model, cuts by constraint group",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,263
 2025,"Full model, cuts by constraint group",ARKLOW - BALLYBEG 110,ARKLOW - CARRICKMINES 220,233
-2025,"Full model, cuts by constraint group",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,228
+2025,"Full model, cuts by constraint group",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,229
 2025,"Full model, EirGrid's published groups",MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1132
 2025,"Full model, EirGrid's published groups",THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1107
-2025,"Full model, EirGrid's published groups",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1055
-2025,"Full model, EirGrid's published groups",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,935
+2025,"Full model, EirGrid's published groups",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1052
+2025,"Full model, EirGrid's published groups",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,933
 2025,"Full model, EirGrid's published groups",GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,622
-2025,"Full model, EirGrid's published groups",POOLBEG SOUT - CKMN_PST 220,intact,616
+2025,"Full model, EirGrid's published groups",POOLBEG SOUT - CKMN_PST 220,intact,621
 2025,"Full model, EirGrid's published groups",CUSHALING - NEWBRIDGE 110,DERRYIRON - KINNEGAD 110,523
-2025,"Full model, EirGrid's published groups",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,366
+2025,"Full model, EirGrid's published groups",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,359
 2025,"Full model, EirGrid's published groups",CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,332
 2025,"Full model, EirGrid's published groups",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,314
-2025,"Full model, EirGrid's published groups",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,292
-2025,"Full model, EirGrid's published groups",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,276
-2025,"Full model, EirGrid's published groups",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,263
-2025,"Full model, EirGrid's published groups",CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,247
+2025,"Full model, EirGrid's published groups",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,290
+2025,"Full model, EirGrid's published groups",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,275
+2025,"Full model, EirGrid's published groups",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,262
+2025,"Full model, EirGrid's published groups",CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,246
 2025,"Full model, EirGrid's published groups",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,236
 2025,"Full model, two 110 kV lines open at Louth",MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1155
 2025,"Full model, two 110 kV lines open at Louth",THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1095
-2025,"Full model, two 110 kV lines open at Louth",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,991
-2025,"Full model, two 110 kV lines open at Louth",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,933
-2025,"Full model, two 110 kV lines open at Louth",POOLBEG SOUT - CKMN_PST 220,intact,651
+2025,"Full model, two 110 kV lines open at Louth",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,992
+2025,"Full model, two 110 kV lines open at Louth",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,932
+2025,"Full model, two 110 kV lines open at Louth",POOLBEG SOUT - CKMN_PST 220,intact,649
 2025,"Full model, two 110 kV lines open at Louth",GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,631
 2025,"Full model, two 110 kV lines open at Louth",CUSHALING - NEWBRIDGE 110,DERRYIRON - KINNEGAD 110,558
-2025,"Full model, two 110 kV lines open at Louth",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,431
-2025,"Full model, two 110 kV lines open at Louth",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,423
-2025,"Full model, two 110 kV lines open at Louth",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,385
+2025,"Full model, two 110 kV lines open at Louth",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,428
+2025,"Full model, two 110 kV lines open at Louth",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,420
+2025,"Full model, two 110 kV lines open at Louth",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,384
 2025,"Full model, two 110 kV lines open at Louth",CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,347
-2025,"Full model, two 110 kV lines open at Louth",LANESBORO_A1 - MULLINGAR 110,OLDSTREET - WOODLAND 380,316
+2025,"Full model, two 110 kV lines open at Louth",LANESBORO_A1 - MULLINGAR 110,OLDSTREET - WOODLAND 380,319
 2025,"Full model, two 110 kV lines open at Louth",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,313
-2025,"Full model, two 110 kV lines open at Louth",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,289
+2025,"Full model, two 110 kV lines open at Louth",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,290
 2025,"Full model, two 110 kV lines open at Louth",LANESBORO_A2 - SLIABH BAWN 110,GORMAN - LOUTH 220,284
 2025,"Full model, Kinnegad-Mullingar 110 kV open",MOY - GLENREE 110,BELLACORICK - CASTLEBAR 110,1183
-2025,"Full model, Kinnegad-Mullingar 110 kV open",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1070
-2025,"Full model, Kinnegad-Mullingar 110 kV open",THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1042
+2025,"Full model, Kinnegad-Mullingar 110 kV open",POOLBEG SOUT - CKMN_PST 220,INCHICORE - IRISHTOWN 220,1069
+2025,"Full model, Kinnegad-Mullingar 110 kV open",THORNSBERRY - DERRYIRON 110,CUSHALING - NEWBRIDGE 110,1040
 2025,"Full model, Kinnegad-Mullingar 110 kV open",CASTLEBAR - CLOON 110,CUNGHILL - SLIGO 110,943
 2025,"Full model, Kinnegad-Mullingar 110 kV open",GARBALLAGH - GORMAN 110,CORDUFF - GALLANSTOWN 110,642
-2025,"Full model, Kinnegad-Mullingar 110 kV open",POOLBEG SOUT - CKMN_PST 220,intact,617
+2025,"Full model, Kinnegad-Mullingar 110 kV open",POOLBEG SOUT - CKMN_PST 220,intact,616
 2025,"Full model, Kinnegad-Mullingar 110 kV open",CUSHALING - NEWBRIDGE 110,DERRYIRON - KINNEGAD 110,527
-2025,"Full model, Kinnegad-Mullingar 110 kV open",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,435
+2025,"Full model, Kinnegad-Mullingar 110 kV open",CASTLEBAR - CLOON 110,CASHLA - DALTON_A2 110,433
 2025,"Full model, Kinnegad-Mullingar 110 kV open",DRUMKEEN - CLOGHER 110,CLOGHER - GOLAGH T 110,416
-2025,"Full model, Kinnegad-Mullingar 110 kV open",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,357
+2025,"Full model, Kinnegad-Mullingar 110 kV open",POOLBEG SOUT - INCHICORE 220,POOLBEG SOUT - INCHICORE 220,356
 2025,"Full model, Kinnegad-Mullingar 110 kV open",CASHLA - SALTHILL 110,GALWAY - SALTHILL 110,339
 2025,"Full model, Kinnegad-Mullingar 110 kV open",LANESBORO_A2 - SLIABH BAWN 110,BELLACORICK - CASTLEBAR 110,302
-2025,"Full model, Kinnegad-Mullingar 110 kV open",CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,296
-2025,"Full model, Kinnegad-Mullingar 110 kV open",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,294
-2025,"Full model, Kinnegad-Mullingar 110 kV open",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,269
+2025,"Full model, Kinnegad-Mullingar 110 kV open",CUNGHILL - SLIGO 110,BELLACORICK - CASTLEBAR 110,295
+2025,"Full model, Kinnegad-Mullingar 110 kV open",NEWBRIDGE - PORTLAOISE 110,CUSHALING - NEWBRIDGE 110,293
+2025,"Full model, Kinnegad-Mullingar 110 kV open",DRYBRIDGE - LOUTHA 110,GORMAN - LOUTH 220,268

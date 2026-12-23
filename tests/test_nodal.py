@@ -109,3 +109,31 @@ def test_every_semo_unit_has_a_farm_on_eirgrids_list():
     assert farms.name.is_unique and units.unit.is_unique
     assert set(units.farm) <= set(farms.name)
     assert set(farms.zone) == {"MID", "NE", "NW", "SE", "SW", "W"}
+
+
+def test_open_breakers_take_out_the_section_next_to_the_station():
+    from outages import breaker_outages
+    c = toy()
+    c.bus["name"] = ["ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHOO", "FOXTROT"]
+    codes = {"ALP": "ALPHA", "BRV": "BRAVO", "DLT": "DELTA"}
+    table = pd.DataFrame({"day": 1, "breaker": ["ALP1BRV1ICBK", "BRV1ALP1ICBK", "ALP1DLT1ICBK", "ALP1T141ICBK", "3L4"]})
+    # a circuit is opened from either end; Alpha to Delta runs through a tee point, and only the section at Alpha opens;
+    # 110/38 kV transformers are not modelled
+    assert breaker_outages(table, c, codes).branches.tolist() == [[0], [0], [4], None, None]
+
+
+def test_standby_transformer_replaces_one_that_is_out():
+    c = toy()
+    c.bus.loc[7] = c.bus.loc[8] = c.bus.loc[1]
+    c.bus.loc[[1, 7, 8], "name"] = ["CORDUFF", "CORDUFF HOT", "CORDUFF"]
+    c.bus.loc[8, "kv"] = 220.0
+    more = pd.DataFrame([(8, 1, "1", 0.05, 250.0, 1, 0.0, "trafo3"), (8, 7, "4", 0.05, 250.0, 1, 0.0, "trafo3"),
+                         (1, 7, "1", 0.0001, 9999.0, 0, 0.0, "line")], columns=c.branch.columns)
+    c.branch = pd.concat([c.branch, more], ignore_index=True)
+    assert Grid(c).connected.all()
+    assert 8 not in Grid(c, [0]).mon and Grid(c, [6]).connected.all()  # 220 kV bus stays fed through the standby
+
+
+def test_semo_station_codes_are_unique():
+    from pathlib import Path
+    assert pd.read_csv(Path(sites.__file__).with_name("semo_station_codes.csv")).code.is_unique

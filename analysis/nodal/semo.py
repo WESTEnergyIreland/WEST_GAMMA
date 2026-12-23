@@ -15,7 +15,8 @@ import numpy as np
 import pandas as pd
 
 LIST, FILES = "https://reports.sem-o.com/api/v1/documents/static-reports?", "https://reports.sem-o.com/documents/"
-REPORTS = ["BM-037", "BM-038", "BM-101", "BM-086"]  # dispatch instructions (D+1, D+4), availability, metering
+# dispatch instructions (D+1, D+4), availability, metering, transmission outages
+REPORTS = ["BM-037", "BM-038", "BM-101", "BM-086", "BM-088"]
 HERE = Path(__file__).parent
 FIELD = re.compile(r'(\w+)="([^"]*)"')
 
@@ -126,7 +127,23 @@ def observed(folder, target):
 
     a, con, cur = (hourly(k) for k in range(3))
     pd.to_pickle({"farms": a - cur, "cut": con, "constraint": con.sum(axis=1), "curtailment": cur.sum(axis=1),
-                  "plant": m}, target)
+                  "plant": m, "breakers": breakers(folder)}, target)
+
+
+def breakers(folder):
+    """Transmission breakers listed as open at noon (UTC) on each day, from the last list published for that day. The list
+    covers planned and unplanned outages, unlike EirGrid's annual programme."""
+    rows = {}
+    for path in sorted(folder.glob("PUB_DailyTransOutageSchedule_*")):  # in order of publication
+        text = path.read_text()
+        day = pd.Timestamp(re.search(r' Date="([\d-]+)"', text)[1])
+        noon = day + pd.Timedelta("12h")
+        items = [dict(FIELD.findall(line)) for line in text.splitlines() if 'ROW="' in line]
+        rows[day] = {r["EquipmentName"] for r in items
+                     if pd.Timestamp(r["StartTime"]) <= noon < pd.Timestamp(r["EndTime"])}
+    days = pd.date_range(min(rows), max(rows))
+    held = pd.Series(rows).reindex(days).ffill()  # a day with no list keeps the one before
+    return pd.DataFrame([(d, b) for d, names in held.items() for b in sorted(names)], columns=["day", "breaker"])
 
 
 def stations(folder):

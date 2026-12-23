@@ -19,7 +19,7 @@ from scipy.optimize import linprog
 import sites
 from fetch import CACHE
 from network import Case, Grid, norm
-from outages import circuit_outages
+from outages import breaker_outages, circuit_outages
 
 INPUTS = CACHE.parent
 STUDY = CACHE / "TYTFS2024_studyfiles"
@@ -51,7 +51,11 @@ PST_RANGE = np.deg2rad(30)
 # 110 kV circuits uprated during 2025 (EirGrid Transmission Outage Programme 2026 overview): ends, then the date from
 # which the outage programme shows the circuit back in service. New rating 178/194/209 MVA (summer/shoulder/winter).
 UPRATED = [("FLAGFORD", "SLIABH BAWN", "2025-06-21"), ("LOUTH", "RATRUSSAN", "2025-11-13"),
-           ("MOY", "GLENREE", "2025-10-01")]
+           ("MOY", "GLENREE", "2025-10-01"), ("DRYBRIDGE", "OLDBRIDGE", "2025-06-05"), ("OLDBRIDGE", "PLATIN", "2025-08-18"),
+           ("CRANE", "WEXFORD", "2025-10-03")]
+# Derryiron's busbar was uprated in 2025 (CP1272, complete); its sections, 134 to 165 MVA in the study case, are not
+# limited after the temporary tee beside the station was removed.
+DERRYIRON_BUSBAR = "2025-10-06"
 NEW_RATING = {"summer": 178.0, "shoulder": 194.0, "winter": 209.0}
 
 
@@ -75,6 +79,7 @@ class Options:
     observed: str | None = None  # pickled hourly availability by farm (see semo.observed): replaces the weather and the farm
     #                             list, and results are kept by farm and day
     plant: bool = True          # with `observed`: power stations are on when SEMO metered them, not in the assumed order
+    breakers: bool = True       # with `observed`: outages from SEMO's daily list of open breakers, not the annual programme
     days: tuple | None = None   # restrict to these days of the year (0-based)
 
 
@@ -199,7 +204,11 @@ class Year:
         self.loads = {k: pd.concat([getattr(lo, k), getattr(hi, k)], axis=1, keys=["a", "b"]).fillna(0) for k in self.span}
         self.outages = {k: circuit_outages(CACHE / f"outages_{year}.xlsx", f.case).dropna(subset=["branches"])
                         for k, f in self.fleet.items()} if opt.outages else None
-
+        self.breakers = None
+        if opt.outages and opt.observed and opt.breakers:
+            codes = pd.read_csv(sites.Path(__file__).with_name("semo_station_codes.csv")).set_index("code").station
+            table = pd.read_pickle(opt.observed)["breakers"]
+            self.breakers = {k: breaker_outages(table, f.case, codes) for k, f in self.fleet.items()}
         self.plant = self._plant() if opt.observed and opt.plant else None
 
     def _plant(self):
@@ -216,6 +225,9 @@ class Year:
     def out(self, name, day):
         if not self.outages:
             return ()
+        if self.breakers:
+            o = self.breakers[name]
+            return tuple(sorted({i for b in o.branches[o.day == day].dropna() for i in b}))
         o = self.outages[name]
         hit = o[(o.Start <= day) & (o.Finish >= day)]
         return tuple(sorted({i for b in hit.branches for i in b}))
@@ -247,6 +259,8 @@ def _day(y, day):
     for a, b, since in UPRATED:
         if day >= pd.Timestamp(since):
             rate[[a in grid.names[k] and b in grid.names[k] and "110" in grid.names[k] for k in grid.mon]] = NEW_RATING[name]
+    if day >= pd.Timestamp(DERRYIRON_BUSBAR):
+        rate[[grid.names[k].startswith("DERRYIRON - DERRYIRON") for k in grid.mon]] = 999.0
     ok = pd.Series(grid.connected, grid.ids)
 
     def live(buses):

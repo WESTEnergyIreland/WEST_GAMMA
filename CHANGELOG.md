@@ -3,6 +3,29 @@
 Handover record of changes to `DemonstratorV2.py` and its data builder `build_all_island_dd.py`.
 The full methodology is in `Technical_Briefing_README.docx`.
 
+## Nodal model: actual transmission outages in the station test: 23 December 2026
+
+Branch `nodal-transmission-model`. `Gamma.py` is not affected. Each change corrects an input; none was chosen for its effect on the result.
+- `semo.py`, `outages.breaker_outages`, `semo_station_codes.csv`, option `breakers`: the station test now uses the breakers that SEMO lists as open each day (report BM-088). Before, it used EirGrid's annual outage programme, which had the Moneypoint to Dunstown 400 kV line back in service from 18 September 2026. SEMO lists it as open through the whole window.
+- `network.py`: a standby transformer at Corduff is switched in when another transformer there is out. Before, it stayed open.
+- `dispatch.py`: Drybridge-Oldbridge, Oldbridge-Platin, Crane-Wexford and the Derryiron busbar take their 2025 uprated ratings from the dates EirGrid lists as complete.
+- `window.py`: new run with the annual outage programme, for comparison.
+
+| Station test, 24 October to 30 November 2026, % of available wind energy | Recorded | Before | Now |
+|---|---|---|---|
+| All IE wind | 6.97 | 3.40 | 4.76 |
+| Bog farms | 24.3 | 15.2 | 15.2 |
+| Mayo and Sligo | 23.8 | 18.0 | 18.1 |
+| Other W, NW and MID | 7.0 | 1.1 | 3.4 |
+| SW | 4.3 | 0.9 | 2.1 |
+| SE | 0.5 | 0.0 | 0.0 |
+| NE | 0.0 | 6.6 | 11.5 |
+| Sensitivity: 100% post-contingency limit, all IE wind | 6.97 | 4.95 | 6.90 |
+
+The north-east moves further from the record. The correlation of daily energy falls from 0.88 to 0.84.
+
+The 2021 to 2025 results are unchanged at the precision reported (2021 1.4%, 2022 2.6%, 2023 2.4%, 2024 2.7%, 2025 4.8% of IE available wind energy). SEMO's daily list is not online for those years, so they still use the annual programmes. One sensitivity changes: with two 110 kV lines open at Louth, NE is 4.1% (before: 4.0%).
+
 ## Nodal model: station-by-station test and Edenderry: 23 December 2026
 
 Branch `nodal-transmission-model`. `Gamma.py` is not affected.
