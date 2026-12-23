@@ -45,7 +45,17 @@ Sensitivities for 2025: 2.4% without outages, 4.6% when farms are cut in EirGrid
 
 ### Midlands and north-east
 
-MID remains far below the record and its cause is not established. EirGrid's published groups move it from 3.0% to 3.1%. EirGrid lists voltage constraint groups at Cauteen and Thurles, which a real-power model cannot reproduce, so voltage is a candidate. The record used here is by zone, so this cannot be tested by station.
+MID remains far below the record and its cause is not established. EirGrid's published groups move it from 3.0% to 3.1%. 
+SEMO's dispatch instructions show where the cuts fall (`semo.py`, `analysis/output/nodal/semo_stations.csv`). SEMO keeps about 60 days online, so this covers 24 October to 22 December 2026 and not 2025. Percentages are of each group's own available wind energy.
+
+| Midlands stations | SEMO, 24 Oct to 22 Dec 2026 (%) | Model, Nov and Dec 2025 (%) | Model, all 2025 (%) |
+|---|---|---|---|
+| Mount Lucas, Cushaling, Philipstown, Derryiron | 16.7 | 9.8 | 6.2 |
+| Lisheen, Kill Hill, Cauteen, Thurles | 3.9 | 0.7 | 1.2 |
+
+The first group holds 49% of the available energy of the MID farms identified and 75% of their constraint. Voltage limits at Cauteen and Thurles are therefore not the main reason for the MID shortfall in that period. Mount Lucas, Moanvane, Cloncreen and Yellow River are cut in the same hours 72% to 90% of the time, which points to a common constraint. The circuit is not identified. The Wind Dispatch Tool overview used here is from February 2024, before Yellow River, Derrinlough and Cushaling wind farm were connected. In the same period the NE farms at Ratrussan, Shankill and Lislea had no constraint at all, against 5% to 8% in the model for 2025.
+
+Method: constraint is availability above the local limit in force (LOCL, until LCLO); curtailment is what a system limit (CURL, until CRLO) takes from the rest. Under a local limit, metered output is 97.5% of what this gives. Metering is published in MWh per half hour although the field is named MW. Units are matched to stations by name, or by unit code and size where the register has no name; Moanvane is matched by size only.
 
 NE is far above the record. Outages take it from 0.4% to 3.3% in the build-up, and holding the cross-border 110 kV ties at zero flow takes it from 3.5% to 5.8%. Opening Drybridge-Louth and Meath Hill-Louth all year lowers it from 6.6% to 4.1%, so the 110 kV network at Louth explains part of the overshoot at most. There is no published statement that EirGrid opens these lines, so this is a test and not part of the model. The circuit that binds for most hours in the north-east is Garballagh-Gorman on loss of Corduff-Gallanstown (631 hours).
 
@@ -91,5 +101,6 @@ This model uses data published by EirGrid plc and SONI Limited, which is gratefu
 - EirGrid and SONI, *Wind Dispatch Tool Constraint Group Overview*, 1 February 2024: how constraint groups are formed, and their membership.
 - EirGrid, ECP-GSS-1 generation list and dispatch down records (already in `Data_inputs/`).
 - EirGrid, ECP-2.2, ECP-2.3 and ECP-2.4 generation lists, and EirGrid and SONI, *Annual Renewable Energy Constraint and Curtailment Report*, 2022 to 2025: connection dates and regional capacity.
+- SEMO, public reports BM-001, BM-037, BM-038, BM-086 and BM-101: dispatch instructions, availability and metering by unit.
 - Station coordinates: EirGrid Transmission Development Plan 2024 map, as extracted in O. Doherty's `ecp-dashboard` repository on GitHub. It shows no licence, so the file is downloaded and not copied here.
 - ERA5: Hersbach, H. *et al.* (2020). The ERA5 global reanalysis. *Quarterly Journal of the Royal Meteorological Society*, 146(730), 1999-2049. https://doi.org/10.1002/qj.3803. Contains modified Copernicus Climate Change Service information, read from the NSF NCAR archive. Neither the European Commission nor ECMWF is responsible for any use made of it.

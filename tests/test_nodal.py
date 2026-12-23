@@ -88,3 +88,14 @@ def test_farms_enter_service_between_their_two_dates():
     assert share("2023-06-30").tolist() == [0, 0, 1]
     assert np.allclose(share("2024-07-01"), [182 / 365, 0, 1])
     assert share("2025-06-30").tolist() == [1, 0, 1]
+
+
+def test_constraint_comes_before_curtailment_and_ends_on_release():
+    import semo
+    day = pd.Timestamp("2026-11-22")
+    times = pd.date_range(day, periods=4, freq="h")
+    orders = [(day, 60.0, "LOCL"), (day + pd.Timedelta("1h"), 50.0, "CURL"), (day + pd.Timedelta("2h"), 60.0, "LCLO"),
+              (day + pd.Timedelta("3h"), 50.0, "CRLO")]
+    constraint, curtailment = semo.split(np.full(4, 100.0), *semo.limits(orders, times))
+    assert constraint.tolist() == [40, 40, 0, 0]
+    assert curtailment.tolist() == [0, 10, 50, 0]

@@ -3,6 +3,11 @@
 Handover record of changes to `DemonstratorV2.py` and its data builder `build_all_island_dd.py`.
 The full methodology is in `Technical_Briefing_README.docx`.
 
+## Constraint by wind farm from SEMO reports: 23 December 2026
+
+Branch `nodal-transmission-model`. New `analysis/nodal/semo.py`, `semo_units.csv` and `analysis/output/nodal/semo_stations.csv`. No model result changes.
+- MID constraint, 24 October to 22 December 2026, % of available wind energy of the farms matched: 10.8. Mount Lucas, Cushaling, Philipstown and Derryiron 16.7; Lisheen, Kill Hill, Cauteen and Thurles 3.9. The README no longer names voltage at Cauteen and Thurles as the candidate cause of the MID shortfall.
+
 ## Nodal model: farm connection dates and EirGrid's regions: 23 December 2026
 
 Branch `nodal-transmission-model`. `Gamma.py` is not affected. Both changes correct inputs; neither was chosen for its effect on the result, and the total falls further below the record in every year except 2024.
