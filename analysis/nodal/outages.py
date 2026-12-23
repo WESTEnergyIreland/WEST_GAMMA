@@ -1,0 +1,129 @@
+"""Match EirGrid's published transmission outage programme to circuits in the study-file network."""
+import difflib
+import re
+from collections import deque
+
+import pandas as pd
+
+from network import norm
+
+ALIAS = {"CATHALEENSFALL": "CATHFALL", "CARRICKONSHANNON": "CARRICKONSH"}
+
+
+def station(name):
+    """Station key: no voltage, busbar section, GIS or tee suffix."""
+    s = re.sub(r"\b(GIS|TEE|\d{2,3})\b", "", str(name).upper())
+    s = re.sub(r"[ _]+([A-F]\d?|T\d?|PST|LOOP|\d)$", "", s.strip())
+    s = norm(s)
+    return ALIAS.get(s, s)
+
+
+def same(raw, wanted):
+    """Study-file names are cut at 12 characters, so compare on the shorter of the two."""
+    if not raw or not wanted:
+        return False
+    if raw == wanted:
+        return True
+    k = min(len(raw), len(wanted))
+    if k >= 5 and raw[:k] == wanted[:k]:
+        return True
+    return k >= 6 and difflib.SequenceMatcher(None, raw, wanted[:len(raw)]).ratio() >= 0.84
+
+
+def read_programme(path):
+    df = pd.read_excel(path, sheet_name="GEN_ALL")
+    df.columns = [c.strip() for c in df.columns]
+    for c in ("Start", "Finish"):
+        df[c] = pd.to_datetime(df[c], dayfirst=True, errors="coerce")
+    df = df.dropna(subset=["Start", "Finish"])
+    return df[df["Outage Status"].astype(str).str.startswith(("Scheduled", "Proposed", "Tentative"))]
+
+
+class Matcher:
+    def __init__(self, case):
+        self.case, bus, br = case, case.bus, case.branch
+        self.key = bus.name.map(station)
+        hv = br[(br.kind == "line") & (br.st == 1) & (br.f.map(bus.kv) >= 110)]
+        self.hv = hv
+        self.adj = {}
+        for r in hv.itertuples():
+            self.adj.setdefault(r.f, []).append((r.t, r.Index, r.ck))
+            self.adj.setdefault(r.t, []).append((r.f, r.Index, r.ck))
+        other = br[(br.kind != "line")]
+        self.real = set(case.load.index) | set(case.gen.bus) | set(other.f) | set(other.t)
+
+    def buses(self, wanted, kv):
+        b = self.case.bus
+        return [i for i in b.index[(b.kv == kv)] if i in self.adj and same(self.key[i], wanted)]
+
+    def path(self, a, b, kv, ck, through=0):
+        """Branches between two stations, passing only through tee points and up to `through` other stations."""
+        goal = set(self.buses(b, kv))
+        best = None
+        for start in self.buses(a, kv):
+            queue = deque([(start, [], 0)])
+            seen = {start}
+            while queue:
+                node, used, passed = queue.popleft()
+                if node in goal and used:
+                    if best is None or len(used) < len(best):
+                        best = used
+                    break
+                if used and node in self.real:
+                    passed += 1
+                    if passed > through:
+                        continue
+                if len(used) >= 4:
+                    continue
+                nxt = sorted(self.adj[node], key=lambda e: str(e[2]).strip() != str(ck))
+                for t, idx, _ in nxt:
+                    if t not in seen:
+                        seen.add(t)
+                        queue.append((t, used + [idx], passed))
+        return best
+
+    def match(self, label):
+        """Branch indices for one programme entry; None where it is a circuit that cannot be found."""
+        m = re.match(r"(\d{3})kV FEEDER - (.+)-(\w+)$", label)
+        if m:
+            kv = {400: 380.0}.get(int(m[1]), float(m[1]))
+            ends = [e for e in re.split(r"(?<=\d{3})-|(?<=tee)-", m[2]) if e]
+            if len(ends) < 2:
+                return None
+            a, b_ = station(ends[0]), station(ends[-1])
+            if a == b_:
+                return None  # busbar connection within one station
+            hit = self.path(a, b_, kv, m[3])
+            if hit is None:
+                # a station has since been looped into the circuit: open one leg, which breaks the through route
+                # and leaves the new station connected from its other side
+                legs = self.path(a, b_, kv, m[3], through=2)
+                hit = [max(legs, key=lambda i: self.case.branch.x[i])] if legs else None
+            return hit
+        m = re.match(r"TRANSFORMER - (.+?) (\d{3})-(.+) (\d{3})-T?(\w+)$", label)
+        if m:
+            b, br = self.case.bus, self.case.branch
+            hi, lo = sorted(({400: 380.0}.get(int(v), float(v)) for v in (m[2], m[4])), reverse=True)
+            two = br[(br.kind == "trafo") & (br.st == 1)]
+            kf, kt = two.f.map(b.kv), two.t.map(b.kv)
+            two = two[((kf == hi) & (kt == lo)) | ((kf == lo) & (kt == hi))]
+            three = br[(br.kind == "trafo3") & (br.st == 1) & (br.f.map(b.kv) == hi)]
+            stars = set(br.t[(br.kind == "trafo3") & (br.f.map(b.kv) == lo)])
+            t = pd.concat([two, three[three.t.isin(stars)]])
+            t = t[[same(self.key[f], station(m[1])) for f in t.f]]
+            digits = re.sub(r"\D", "", m[5])
+            n = int(digits[-1]) if digits else 1
+            named = t[t.ck.astype(str).str.strip() == str(n)]
+            t = named if len(named) else t
+            return [t.index[(n - 1) % len(t)]] if len(t) else None
+        return None
+
+
+def circuit_outages(path, case):
+    """Table of circuit and grid-transformer outages with matched branches, and the share of outage days matched."""
+    df = read_programme(path)
+    df = df[df["Feeder ID"].astype(str).str.match(r"(\d{3}kV FEEDER|TRANSFORMER) - ")].copy()
+    matcher = Matcher(case)
+    df["branches"] = [matcher.match(x.strip()) for x in df["Feeder ID"]]
+    df["days"] = (df.Finish - df.Start).dt.days + 1
+    return df[["Feeder ID", "Start", "Finish", "days", "branches"]].reset_index(drop=True)

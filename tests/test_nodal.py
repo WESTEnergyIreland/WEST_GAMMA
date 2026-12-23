@@ -1,0 +1,72 @@
+"""Checks on the nodal transmission model (analysis/nodal) that need no downloaded data."""
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis" / "nodal"))
+import sites  # noqa: E402
+from network import Grid  # noqa: E402
+from outages import Matcher, same, station  # noqa: E402
+
+
+def toy():
+    """Six stations at 110 kV: a ring A-B-C-D-E, and F hanging off C."""
+    bus = pd.DataFrame({"name": list("ABCDEF"), "kv": 110.0, "ide": 1, "area": 1, "vm": 1.0, "va": 0.0},
+                       index=pd.Index(range(1, 7), name="i"))
+    ends = [(1, 2, 0.10), (2, 3, 0.05), (3, 4, 0.08), (4, 5, 0.12), (5, 1, 0.07), (3, 6, 0.09)]
+    branch = pd.DataFrame([(f, t, "1", x, 100.0, 1, 0.0, "line") for f, t, x in ends],
+                          columns="f t ck x rate st shift kind".split())
+    load = pd.Series({1: 60.0, 4: 40.0})
+    gen = pd.DataFrame({"bus": [6], "id": ["1"], "pg": [100.0], "st": [1], "pmax": [100.0], "owner": [16]})
+    return SimpleNamespace(bus=bus, branch=branch, load=load, gen=gen)
+
+
+P = np.array([-60.0, 10, 0, -40, -10, 100])
+
+
+def test_flows_balance_at_every_station():
+    c = toy()
+    g = Grid(c)
+    flow = g.ptdf @ P + g.f0
+    net = np.zeros(6)
+    for f, k in zip(flow, g.mon):
+        net[c.branch.f[k] - 1] += f
+        net[c.branch.t[k] - 1] -= f
+    assert np.allclose(net, P)
+
+
+def test_outage_factors_match_a_fresh_solution():
+    c = toy()
+    g = Grid(c)
+    flow, lost = g.ptdf @ P, g.ptdf_out @ P
+    for k in range(5):  # the ring; losing the radial 3-6 islands F
+        post = pd.Series(flow + g.lodf[:, k] * lost[k], g.mon).drop(g.out[k])
+        fresh = Grid(c, [g.out[k]])
+        assert np.allclose(post, pd.Series(fresh.ptdf @ P, fresh.mon)[post.index])
+
+
+def test_radial_outage_leaves_its_station_disconnected():
+    g = Grid(toy(), [5])
+    assert list(g.connected) == [True] * 5 + [False]
+
+
+def test_farm_output_sums_to_the_record_within_capacity():
+    rng = np.random.default_rng(0)
+    cap = rng.uniform(5, 100, 30)
+    total = rng.uniform(0, 1, 200) * cap.sum()
+    for shape in (rng.uniform(0, 1, (200, 30)), np.ones((200, 30))):
+        p = sites.share(shape, cap, total)
+        assert np.allclose(p.sum(1), np.minimum(total, 0.999 * cap.sum()), rtol=1e-3)
+        assert (p <= cap + 1e-9).all() and (p >= 0).all()
+
+
+def test_outage_names():
+    assert station("GALWAY GIS 110") == "GALWAY"
+    assert same("BALLYVOUSKIL", "BALLYVOUSKILL") and not same("CASHLA", "CASTLEBAR")
+    m = Matcher(toy())
+    m.key = pd.Series(["ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHOO", "FOXTROT"], m.key.index)
+    assert m.match("110kV FEEDER - CHARLIE 110-FOXTROT 110-1") == [5]
+    assert m.match("110kV FEEDER - CHARLIE 110-CHARLIE GIS 110-1") is None
