@@ -1,6 +1,6 @@
 """Nodal model against recorded IE wind constraint: the 2025 step-by-step build-up, 2021 to 2025, and three sensitivities.
 
-Usage: python analysis/nodal/validate.py        (about 25 minutes on four cores; needs fetch.py 2021 2022 2023 2024 2025)
+Usage: python analysis/nodal/validate.py        (about 20 minutes on four cores; needs fetch.py 2021 2022 2023 2024 2025)
 Writes analysis/output/nodal/{runs,zones,months,circuits}.csv.
 """
 import pandas as pd

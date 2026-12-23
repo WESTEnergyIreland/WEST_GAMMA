@@ -3,6 +3,13 @@
 Handover record of changes to `DemonstratorV2.py` and its data builder `build_all_island_dd.py`.
 The full methodology is in `Technical_Briefing_README.docx`.
 
+## Optional nodal transmission model: 23 December 2026
+
+Branch `nodal-transmission-model`. New folder `analysis/nodal/`, tables in `analysis/output/nodal/` and `tests/test_nodal.py`. `Gamma.py` does not call it, so no existing Gamma result changes.
+- Hourly N-1 secure DC load flow and least-cut redispatch on EirGrid and SONI's published study cases, with the published outage programme and ERA5 wind at each farm. Sources and acknowledgements are in `analysis/nodal/README.md`.
+- IE wind constraint for 2025, % of IE available wind energy: recorded 6.7, model 4.6. For 2021 to 2024 the model gives 2.0, 3.3, 2.9 and 2.7 against 4.5, 4.8, 4.2 and 5.1 recorded. The zone limits in Gamma are therefore kept.
+- EirGrid's files are downloaded at run time to `Data_inputs/nodal_cache/`, which is not committed.
+
 ## Figure scripts and files renumbered to match the paper: 22 November 2026
 
 The paper now has eleven figures, so every script and output from the old Figure 2 onwards was one number behind. No change to any figure's content.
