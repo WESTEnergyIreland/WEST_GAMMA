@@ -99,3 +99,13 @@ def test_constraint_comes_before_curtailment_and_ends_on_release():
     constraint, curtailment = semo.split(np.full(4, 100.0), *semo.limits(orders, times))
     assert constraint.tolist() == [40, 40, 0, 0]
     assert curtailment.tolist() == [0, 10, 50, 0]
+
+
+def test_every_semo_unit_has_a_farm_on_eirgrids_list():
+    from pathlib import Path
+    nodal = Path(sites.__file__).parent
+    farms = pd.read_csv(nodal / "controllable_2026.csv").query("type == 'wind'")
+    units = pd.read_csv(nodal / "semo_farms.csv")
+    assert farms.name.is_unique and units.unit.is_unique
+    assert set(units.farm) <= set(farms.name)
+    assert set(farms.zone) == {"MID", "NE", "NW", "SE", "SW", "W"}

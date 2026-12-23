@@ -22,6 +22,7 @@ OUTAGES = {  # last published edition of each year's programme that is still onl
     2023: "2023-Transmission-Outage-Programme-%2820230413%29.xlsx",
     2024: "2024-Transmission-Outage-Programme-20241105.xlsx",
     2025: "2025-Transmission-Outage-Programme-20251103.xlsx",
+    2026: "2026-Transmission-Outage-Programme-20261102.xlsx",
 }
 SYSTEM = {
     2021: "System-Data-Qtr-Hourly-2020-2021.xlsx",
@@ -29,6 +30,7 @@ SYSTEM = {
     2023: "System-Data-Qtr-Hourly-2022-2023_0.xlsx",
     2024: "System-Data-Qtr-Hourly-2024.xlsx",
     2025: "System-Data-Qtr-Hourly-2025-v13.xlsx",
+    2026: "System-Data-Qtr-Hourly-2026-V11.xlsx",
 }
 STATIONS = "https://raw.githubusercontent.com/oisindoherty3/ecp-dashboard/main/site/tdp.json"
 ERA5 = "https://nsf-ncar-era5.s3.amazonaws.com/e5.oper.an.sfc/"

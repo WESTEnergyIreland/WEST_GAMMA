@@ -1,0 +1,225 @@
+name,node,zone,type,mec
+Moanvane,Bogtown,MID,wind,56.4
+Cappawhite A,Cauteen,MID,wind,52.0
+Cappawhite B,Cauteen,MID,wind,13.2
+Garracummer,Cauteen,MID,wind,37.9
+Glencarbry,Cauteen,MID,wind,33.0
+Glenough,Cauteen,MID,wind,33.0
+Hollyford,Cauteen,MID,wind,9.0
+Meenwaun,Dallow,MID,wind,9.99
+Cloghan,Derrycarney,MID,wind,34.0
+Monaincha Bog,Ikerrin,MID,wind,36.0
+Cloncreen,Kilcumber,MID,wind,75.6
+Kill Hill,Kill Hill,MID,wind,36.0
+Yellow River,Knockdrin,MID,wind,101.0
+Bruckana,Lisheen,MID,wind,39.6
+Lisheen 1,Lisheen,MID,wind,36.0
+Lisheen 2,Lisheen,MID,wind,23.0
+Lisheen 3,Lisheen,MID,wind,28.8
+Mountlucas,Mountlucas,MID,wind,80.0
+Ballykilleen,Philipstown,MID,wind,50.0
+Derrinlough,Stonestown,MID,wind,105.0
+An Cnoc,Thurles,MID,wind,11.5
+Ballybay,Thurles,MID,wind,13.8
+Foyle,Thurles,MID,wind,9.2
+Grove Hill,Dundalk,NE,wind,16.1
+Drumlins,Lislea,NE,wind,48.8
+Mullananalt,Meath Hill,NE,wind,7.5
+Raragh 2,Meath Hill,NE,wind,11.5
+Taghart,Meath Hill,NE,wind,23.1
+Teevurcher,Meath Hill,NE,wind,9.0
+Bindoo,Ratrussan,NE,wind,48.0
+Mountain Lodge,Ratrussan,NE,wind,30.62
+Carrickallen,Shankill,NE,wind,20.6
+Cronalaght 2,Ardnagappary,NW,wind,18.0
+Clogheravaddy 1,Binbane,NW,wind,9.2
+Clogheravaddy 2,Binbane,NW,wind,10.8
+Clogheravaddy 3,Binbane,NW,wind,4.0
+Corkermore,Binbane,NW,wind,10.0
+Killin Hill,Binbane,NW,wind,6.0
+Loughderryduff,Binbane,NW,wind,7.65
+Meenachullalan,Binbane,NW,wind,11.9
+Spaddan,Cathaleens Fall,NW,wind,17.5
+Lenalea,Lenalea,NW,wind,31.0
+Meentycat,Meentycat,NW,wind,88.5
+Mulreavy 1,Mulreavy,NW,wind,90.0
+Mulreavy 2,Mulreavy,NW,wind,5.4
+Flughland,Sorne Hill,NW,wind,9.2
+Sorne Hill,Sorne Hill,NW,wind,38.9
+Beam Hill,Trillick,NW,wind,14.0
+Drumlough Hill,Trillick,NW,wind,9.99
+Meenaward 1,Trillick,NW,wind,6.9
+Ballycumber,Arklow,SE,wind,18.0
+Raheenleagh,Arklow,SE,wind,36.5
+Ballywater,Ballywater,SE,wind,42.0
+Barranafaddock,Barrymore,SE,wind,32.4
+Cronelea 1,Carlow,SE,wind,4.6
+Cronelea 2,Carlow,SE,wind,4.6
+Gortahile,Carlow,SE,wind,20.0
+Castledockrell,Castledockrell,SE,wind,41.4
+Kilbranish,Crane,SE,wind,2.5
+Ballycadden 1,Crory,SE,wind,14.45
+Ballycadden 2,Crory,SE,wind,9.2
+Gibbet Hill,Crory,SE,wind,14.8
+Knocknalour,Crory,SE,wind,8.95
+Lisdowney,Portlaoise,SE,wind,9.5
+Ballymartin 1,Waterford,SE,wind,6.0
+Ballymartin 2,Waterford,SE,wind,8.0
+Richfield,Wexford,SE,wind,27.0
+Woodhouse,Woodhouse,SE,wind,20.0
+Athea,Athea,SW,wind,34.35
+Beenanaspuck and Tobertoreen,Athea,SW,wind,24.0
+Ballybane 1,Ballylickey,SW,wind,27.95
+Ballybane 2,Ballylickey,SW,wind,13.05
+Ballybane 3,Ballylickey,SW,wind,4.45
+Garranereagh,Bandon,SW,wind,8.75
+Boggeragh 1,Boggeragh,SW,wind,57.0
+Boggeragh 2,Boggeragh,SW,wind,65.7
+Carraigcannon,Boggeragh,SW,wind,20.0
+Esk,Boggeragh,SW,wind,23.2
+Castlepook 1,Charleville,SW,wind,33.1
+Knocknatallig,Charleville,SW,wind,18.3
+Pallas 1,Clahane,SW,wind,37.8
+Pallas 2,Clahane,SW,wind,13.8
+Cloghaneleskirt,Cloghboola,SW,wind,12.0
+Cloghboola,Cloghboola,SW,wind,46.0
+Glanaruddery 1,Cloghboola,SW,wind,20.0
+Glanaruddery 2,Cloghboola,SW,wind,12.0
+Glantaunyalkeen,Cloghboola,SW,wind,10.0
+Coomagearlahy 1,Coomagearlahy,SW,wind,45.0
+Coomagearlahy 2,Coomagearlahy,SW,wind,8.5
+Coomagearlahy 3,Coomagearlahy,SW,wind,30.0
+Cleanrath,Coomataggart,SW,wind,42.7
+Grousemount,Coomataggart,SW,wind,115.0
+Coolegrean 1,Cordal,SW,wind,18.5
+Cordal 1,Cordal,SW,wind,35.85
+Cordal 2,Cordal,SW,wind,54.0
+Scartaglen 1,Cordal,SW,wind,35.45
+Scartaglen 2,Cordal,SW,wind,5.006
+Dromada,Dromada,SW,wind,28.5
+Ballylongford,Drombeg,SW,wind,25.2
+Carrigdangan,Dunmanway,SW,wind,55.0
+Coomatallin,Dunmanway,SW,wind,6.0
+Killaveenoge,Dunmanway,SW,wind,24.8
+Caherdowney,Garrow,SW,wind,9.2
+Coomacheo,Garrow,SW,wind,59.225
+Midas,Glanlee,SW,wind,29.8
+Dromdeeveen,Glenlara,SW,wind,27.0
+Mauricetown,Glenlara,SW,wind,13.8
+Taurbeg,Glenlara,SW,wind,30.0
+Kelwin,Kilpaddoge,SW,wind,37.05
+Leanamore,Kilpaddoge,SW,wind,18.0
+Knockacummer,Knockacummer,SW,wind,100.0
+Gneeves,Knockearagh,SW,wind,9.35
+Bawnmore,Macroom,SW,wind,24.0
+Knockaneden,Oughtragh,SW,wind,9.2
+Grouse Lodge,Rathkeale,SW,wind,15.0
+Rathcahill West,Rathkeale,SW,wind,12.5
+Knocknagoum,Reamore,SW,wind,44.35
+Muingnaminnane,Reamore,SW,wind,14.8
+Ballincollig Hill,Tralee,SW,wind,13.3
+Knockawarriga 1,Trien,SW,wind,22.5
+Knockawarriga 2,Trien,SW,wind,6.6
+Tournafulla 1,Trien,SW,wind,7.5
+Tournafulla 2,Trien,SW,wind,17.2
+Knockastanna,Ardnacrusha,W,wind,6.0
+Sheskin 1,Bellacorick,W,wind,16.8
+Booltiagh 1,Booltiagh,W,wind,19.5
+Booltiagh 2,Booltiagh,W,wind,12.0
+Boolynagleragh 1,Booltiagh,W,wind,37.0
+Cahermurphy,Booltiagh,W,wind,6.0
+Crossmore,Booltiagh,W,wind,25.0
+Lissycasey,Booltiagh,W,wind,13.4
+Sorrell Island 1,Booltiagh,W,wind,24.0
+Sorrell Island 2,Booltiagh,W,wind,8.0
+Ardderroo,Buffy,W,wind,91.2
+Raheen Barr 2,Castlebar,W,wind,10.0
+Raheen Barr 3,Castlebar,W,wind,6.8
+Altagowlan,Corderry,W,wind,7.65
+Black Banks 2,Corderry,W,wind,6.8
+Tullynamoyle 1,Corderry,W,wind,9.0
+Tullynamoyle 2,Corderry,W,wind,10.225
+Tullynamoyle 3,Corderry,W,wind,13.5
+Kingsmountain 2,Cunghill,W,wind,11.05
+Magheramore,Dalton,W,wind,40.8
+Derrysallagh,Garvagh,W,wind,32.0
+Garvagh 1,Garvagh,W,wind,26.0
+Garvagh 2,Garvagh,W,wind,22.0
+Black Lough,Glenree,W,wind,12.5
+Bunnyconnellan,Glenree,W,wind,27.6
+Carrowleagh 1,Glenree,W,wind,35.0
+Carrowleagh 2,Glenree,W,wind,2.7
+Knockalough,Knockranny,W,wind,33.6
+Moneypoint,Moneypoint,W,wind,17.25
+Lackan,Moy,W,wind,6.0
+Leitir Guingaid,Salthill,W,wind,40.9
+Sliabh Bawn,Sliabh Bawn,W,wind,58.0
+Boolinrudda,Slievecallan,W,wind,45.0
+Knockalassa,Slievecallan,W,wind,26.875
+Carrickeeney,Sligo,W,wind,7.65
+Faughary,Sligo,W,wind,6.0
+Oweninny 1,Srahnakilly,W,wind,89.0
+Oweninny 2,Srahnakilly,W,wind,83.0
+Killala,Tawnaghmore,W,wind,19.2
+Tullabrack,Tullabrack,W,wind,13.8
+Seecon,Uggool,W,wind,105.0
+Uggool,Uggool,W,wind,64.0
+Ballymacadam,Cahir,MID,solar,21.0
+Monroe East,Cahir,MID,solar,8.0
+Clonin North,Derryiron,MID,solar,47.0
+Hortland,Dunfirth,MID,solar,14.0
+Kerdiffstown,Monread,MID,solar,4.0
+Liss,Mullingar,MID,solar,4.0
+Dunmurry Springs,Newbridge,MID,solar,12.0
+Clonfad,Rattin,MID,solar,100.0
+Lisnageeragh,Richmond,MID,solar,4.0
+Lehinch,Thornsberry,MID,solar,4.0
+Muiniagh,Thornsberry,MID,solar,5.8
+Timahoe North,Timahoe,MID,solar,70.0
+Erkina 1,Timoney,MID,solar,66.5
+Erkina 2,Timoney,MID,solar,15.0
+Ballinalard,Tipperary,MID,solar,5.0
+Hilltown,Baltrasna,NE,solar,10.0
+Painestown,Baltrasna,NE,solar,7.14
+Blundelstown,Blundelstown,NE,solar,60.0
+Gaskinstown,Deenes,NE,solar,80.0
+Beaulieu,Drybridge,NE,solar,3.99
+Bullstown,Finglas,NE,solar,8.42
+Gallanstown,Gallanstown,NE,solar,119.0
+Harlockstown,Gallanstown,NE,solar,31.6
+Rathlockstown,Gallanstown,NE,solar,19.0
+Gillinstown,Garballagh,NE,solar,95.0
+Monvallet,Louth,NE,solar,50.0
+Friarspark,Navan,NE,solar,4.0
+Millvale,Ballybeg,SE,solar,8.0
+Courtown,Banoge,SE,solar,4.0
+Gorey,Banoge,SE,solar,5.0
+Garreenleen,Bendinstown,SE,solar,81.0
+Carriglong,Butlerstown,SE,solar,32.7
+Macallian 1,Crane,SE,solar,9.0
+The Dell,Crory,SE,solar,20.0
+Cooltubbrid West,Dungarvan,SE,solar,4.0
+Ballycullane,Great Island,SE,solar,4.9
+Castlekelly,Kilkenny,SE,solar,4.2
+Clashwilliam,Kilkenny,SE,solar,42.0
+Rathnaskilloge,Rathnaskilloge,SE,solar,95.0
+Rosspile,Rosspile,SE,solar,95.0
+Tullabeg 1,Tullabeg,SE,solar,50.0
+Curraghmartin,Waterford,SE,solar,3.9
+Blusheens,Wexford,SE,solar,7.98
+Davidstown,Wexford,SE,solar,5.0
+Callatrim South,Bandon,SW,solar,5.95
+Finnis,Bandon,SW,solar,8.5
+Drombeg,Drombeg,SW,solar,50.0
+Dromalour,Glenlara,SW,solar,5.0
+Coolyduff,Kilbarry,SW,solar,5.0
+Drumgarriff South,Kilbarry,SW,solar,4.9
+Lysaghtstown 1,Lysaghtstown,SW,solar,87.0
+Knockglass,Macroom,SW,solar,4.0
+Crossfield,Mallow,SW,solar,5.0
+Lurrig,Midleton,SW,solar,4.0
+Shanagraigue,Trabeg,SW,solar,5.0
+Rathleg,Carrick on Shannon,W,solar,4.0
+Ballymoneen,Gortaleva,W,solar,100.0
+Ballycore,Lanesboro,W,solar,56.6
+Creevy,Lanesboro,W,solar,4.0

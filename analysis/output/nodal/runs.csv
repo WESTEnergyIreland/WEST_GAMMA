@@ -1,20 +1,20 @@
 year,run,model_pct,recorded_pct,daily_correlation,overload_left_gwh,hours_failed
 2025,Trial set-up,1.445,6.682,0.657,0.0,0
-2025,"+ recorded trade, hydro, curtailment and minimum units",0.687,6.682,0.769,0.0,0
-2025,+ ERA5 wind at each farm,2.229,6.682,0.757,0.0,0
-2025,+ 2025 outage programme,3.93,6.682,0.848,102.113,0
-2025,+ grid transformers,4.103,6.682,0.846,105.413,0
-2025,+ uncontrollable farms stay on,4.116,6.682,0.846,103.338,0
-2025,+ cross-border 110 kV ties at zero flow,4.505,6.682,0.849,14.101,0
-2025,+ only committed units redispatch,4.748,6.682,0.841,15.589,0
-2025,+ farms only from their connection (full model),4.453,6.682,0.824,15.614,0
-2021,Full model,1.435,4.464,0.86,0.048,0
-2022,Full model,2.62,4.823,0.792,5.434,0
-2023,Full model,2.468,4.2,0.759,5.993,0
-2024,Full model,2.792,5.119,0.681,0.0,0
-2025,"Full model, intact network",2.374,6.682,0.758,0.0,0
-2025,"Full model, post-contingency limit 100% of rating",6.229,6.682,0.849,35.539,0
-2025,"Full model, cuts by constraint group",4.58,6.682,0.823,16.12,0
-2025,"Full model, EirGrid's published groups",4.598,6.682,0.824,16.127,0
-2025,"Full model, two 110 kV lines open at Louth",4.529,6.682,0.842,15.716,0
-2025,"Full model, Kinnegad-Mullingar 110 kV open",4.426,6.682,0.825,15.855,0
+2025,"+ recorded trade, hydro, curtailment and minimum units",0.724,6.682,0.77,0.0,0
+2025,+ ERA5 wind at each farm,2.27,6.682,0.765,0.0,0
+2025,+ 2025 outage programme,4.347,6.682,0.847,102.143,0
+2025,+ grid transformers,4.517,6.682,0.845,105.154,0
+2025,+ uncontrollable farms stay on,4.528,6.682,0.845,103.613,0
+2025,+ cross-border 110 kV ties at zero flow,4.93,6.682,0.851,14.066,0
+2025,+ only committed units redispatch,5.166,6.682,0.845,15.396,0
+2025,+ farms only from their connection (full model),4.759,6.682,0.834,15.422,0
+2021,Full model,1.382,4.464,0.857,0.048,0
+2022,Full model,2.564,4.823,0.787,5.433,0
+2023,Full model,2.368,4.2,0.751,5.963,0
+2024,Full model,2.675,5.119,0.681,0.0,0
+2025,"Full model, intact network",2.375,6.682,0.769,0.0,0
+2025,"Full model, post-contingency limit 100% of rating",6.659,6.682,0.853,35.186,0
+2025,"Full model, cuts by constraint group",4.883,6.682,0.833,15.847,0
+2025,"Full model, EirGrid's published groups",4.898,6.682,0.834,15.853,0
+2025,"Full model, two 110 kV lines open at Louth",4.834,6.682,0.85,15.486,0
+2025,"Full model, Kinnegad-Mullingar 110 kV open",4.749,6.682,0.833,15.669,0

@@ -1,0 +1,128 @@
+unit,farm,basis
+GU_400021,Kingsmountain 2,registered name
+GU_400050,Bindoo,registered name
+GU_400060,Midas,size and output pattern
+GU_400070,Meentycat,registered name
+GU_400080,Richfield,registered name
+GU_400550,Sorne Hill,registered name
+GU_400591,Coomacheo,registered name
+GU_400620,Mountain Lodge,registered name
+GU_400660,Pallas 1,size and output pattern
+GU_400730,Coomagearlahy 2,size and output pattern
+GU_400731,Coomagearlahy 3,size and output pattern
+GU_400840,Lisheen 1,registered name
+GU_400910,Boggeragh 1,registered name
+GU_400920,Dromada,registered name
+GU_400940,Garvagh 2,size and output pattern
+GU_400950,Garvagh 1,size and output pattern
+GU_400960,Muingnaminnane,size and output pattern
+GU_401060,Gortahile,size and output pattern
+GU_401070,Carraigcannon,size and output pattern
+GU_401080,Rathcahill West,registered name
+GU_401090,Grouse Lodge,size and output pattern
+GU_401150,Bawnmore,size and output pattern
+GU_401240,Dromdeeveen,size and output pattern
+GU_401280,Carrowleagh 1,registered name
+GU_401290,Ballycadden 1,size and output pattern
+GU_401340,Gibbet Hill,size and output pattern
+GU_401350,Knocknagoum,size and output pattern
+GU_401360,Ballycadden 2,size and output pattern
+GU_401380,Athea,registered name
+GU_401500,Leitir Guingaid,size and output pattern
+GU_401540,Monaincha Bog,size and output pattern
+GU_401670,An Cnoc,registered name
+GU_401680,Woodhouse,size and output pattern
+GU_401690,Mountlucas,registered name
+GU_401700,Bruckana,registered name
+GU_401710,Ballymartin 1,size and output pattern
+GU_401720,Tournafulla 2,size and output pattern
+GU_401730,Booltiagh 2,size and output pattern
+GU_401740,Garracummer,registered name
+GU_401750,Lisheen 2,registered name
+GU_401760,Ballymartin 2,size and output pattern
+GU_401770,Knockacummer,registered name
+GU_401780,Kill Hill,registered name
+GU_401790,Ballybane 2,size and output pattern
+GU_401810,Barranafaddock,size and output pattern
+GU_401820,Spaddan,size and output pattern
+GU_401840,Boggeragh 2,size and output pattern
+GU_401890,Grove Hill,size and output pattern
+GU_401900,Sliabh Bawn,registered name
+GU_401920,Mulreavy 2,size and output pattern
+GU_401930,Mulreavy 1,size and output pattern
+GU_401940,Raheenleagh,registered name
+GU_401950,Killaveenoge,size and output pattern
+GU_401960,Uggool,registered name
+GU_401980,Pallas 2,size and output pattern
+GU_401990,Seecon,registered name
+GU_402050,Tullabrack,size and output pattern
+GU_402080,Moneypoint,registered name
+GU_402110,Cordal 1,size and output pattern
+GU_402130,Cordal 2,size and output pattern
+GU_402150,Cappawhite A,size and output pattern
+GU_402160,Tullynamoyle 2,registered name
+GU_402190,Castlepook 1,registered name
+GU_402200,Tullynamoyle 3,size and output pattern
+GU_402210,Leanamore,registered name
+GU_402220,Carrickallen,registered name
+GU_402250,Scartaglen 1,size and output pattern
+GU_402260,Scartaglen 2,size and output pattern
+GU_402270,Boolinrudda,registered name
+GU_402280,Cloghaneleskirt,size and output pattern
+GU_402300,Kelwin,size and output pattern
+GU_402340,Cappawhite B,size and output pattern
+GU_403380,Knockalough,size and output pattern
+GU_403390,Castledockrell,registered name
+GU_403400,Magheramore,registered name
+GU_403750,Killala,registered name
+GU_403760,Oweninny 1,registered name
+GU_403770,Boolynagleragh 1,size and output pattern
+GU_403790,Grousemount,registered name
+GU_403800,Sorrell Island 1,size and output pattern
+GU_403810,Cleanrath,registered name
+GU_403840,Cronalaght 2,registered name
+GU_403880,Bunnyconnellan,registered name
+GU_403920,Coolegrean 1,size and output pattern
+GU_403930,Knocknatallig,size and output pattern
+GU_403940,Knockalassa,size and output pattern
+GU_403950,Lissycasey,size and output pattern
+GU_403970,Raragh 2,size and output pattern
+GU_403980,Mauricetown,size and output pattern
+GU_403990,Black Lough,registered name
+GU_404000,Beenanaspuck and Tobertoreen,size and output pattern
+GU_404200,Knockawarriga 1,registered name
+GU_404210,Coomagearlahy 1,size and output pattern
+GU_404290,Knockawarriga 2,size and output pattern
+GU_404330,Carrigdangan,registered name
+GU_404340,Esk,size and output pattern
+GU_404420,Lisheen 3,registered name
+GU_404460,Ballycumber,size and output pattern
+GU_404470,Glencarbry,registered name
+GU_404480,Sorrell Island 2,size and output pattern
+GU_404490,Glanaruddery 1,size and output pattern
+GU_404500,Glanaruddery 2,size and output pattern
+GU_404560,Beam Hill,size and output pattern
+GU_404570,Cloghboola,registered name
+GU_404580,Ballybay,size and output pattern
+GU_404630,Clogheravaddy 2,registered name
+GU_404990,Taurbeg,size and output pattern
+GU_405110,Taghart,size and output pattern
+GU_405130,Oweninny 2,registered name
+GU_405140,Cloncreen,registered name
+GU_405160,Cloghan,registered name
+GU_405210,Ardderroo,size and output pattern
+GU_405830,Derrysallagh,size and output pattern
+GU_405870,Meenachullalan,size and output pattern
+GU_405930,Lenalea,registered name
+GU_406560,Sheskin 1,registered name
+GU_406600,Ballybane 1,size and output pattern
+GU_406610,Drumlins,registered name
+GU_406620,Derrinlough,registered name
+GU_407330,Moanvane,registered name
+GU_407510,Yellow River,registered name
+GU_407660,Ballylongford,size and output pattern
+GU_407710,Ballincollig Hill,size and output pattern
+GU_407910,Crossmore,size and output pattern
+GU_408060,Ballykilleen,registered name
+GU_408140,Glenough,registered name
+GU_408230,Ardderroo,registered name

@@ -14,19 +14,12 @@ from network import NI_WIND_OWNERS, norm
 INPUTS = CACHE.parent
 # spelling, then nodes built since the end-2024 study case, placed at the neighbouring station they connect to
 NODE_ALIAS = {"CATHALEENSFALL": "CATHFALL", "STONESTOWN": "DERRYCARNEY", "DROMBEG": "TRALEE", "MULGEETH": "DUNFIRT",
-              "TIMAHOE": "DERRYIRON", "RATHNASKILLOGE": "DUNGARVAN"}
+              "TIMAHOE": "DERRYIRON", "RATHNASKILLOGE": "DUNGARVAN", "KNOCKDRIN": "DERRYIRON", "RATTIN": "KINNEGAD",
+              "TIMONEY": "IKERRIN", "BENDINSTOWN": "KELLIS", "GORTALEVA": "CASHLA"}
 
 
-def farms(case):
-    """Connected IE wind and solar farms (EirGrid ECP-GSS-1 generation list) with the bus of their 110 kV node."""
-    g = pd.read_excel(INPUTS / "ECP-GSS-1-IE-Generation-List.xlsx", header=1).iloc[:, :10]
-    g.columns = "name area node type so status process mec control priority".split()
-    g["mec"] = pd.to_numeric(g.mec, errors="coerce")
-    g = g.dropna(subset=["node", "mec"])
-    g = g[g.status.astype(str).str.strip().str.lower() == "connected"]
-    g["type"] = np.where(g.type.str.lower().str.contains("wind"), "wind",
-                         np.where(g.type.str.lower().str.contains("solar"), "solar", "other"))
-    g = g[g.type != "other"]
+def locate(case, nodes):
+    """Bus of each named 110 kV node as a dictionary."""
     bus = case.bus
     hv = bus[(bus.kv >= 110) & (bus.index > 0) & (bus.index < 70000) & (bus.ide != 4)].sort_values("kv")
     names = {}
@@ -44,15 +37,39 @@ def farms(case):
         close = difflib.get_close_matches(key, names, 1, 0.75)
         return names[close[0]] if close else np.nan
 
-    lookup = {n: find(n) for n in g.node.unique()}
-    g["bus"] = g.node.map(lookup)
+    return {n: find(n) for n in pd.unique(pd.Series(nodes))}
+
+
+def farms(case):
+    """Connected IE wind and solar farms (EirGrid ECP-GSS-1 generation list) with the bus of their 110 kV node."""
+    g = pd.read_excel(INPUTS / "ECP-GSS-1-IE-Generation-List.xlsx", header=1).iloc[:, :10]
+    g.columns = "name area node type so status process mec control priority".split()
+    g["mec"] = pd.to_numeric(g.mec, errors="coerce")
+    g = g.dropna(subset=["node", "mec"])
+    g = g[g.status.astype(str).str.strip().str.lower() == "connected"]
+    g["type"] = np.where(g.type.str.lower().str.contains("wind"), "wind",
+                         np.where(g.type.str.lower().str.contains("solar"), "solar", "other"))
+    g = g[g.type != "other"]
+    g["bus"] = g.node.map(locate(case, g.node))
     zone = pd.read_csv(INPUTS / "area_zone_map.csv").set_index("area").zone
     g["zone"] = g.area.map(zone)
-    # EirGrid's dispatch down regions differ from the ECP areas: its regional capacities for 2022 to 2025 fit only if these
-    # stations of areas A and C count as West
+    # EirGrid's dispatch down regions differ from the ECP areas at these stations (its own farm list, controllable_2026.csv)
     g.loc[g.node.isin(["Corderry", "Garvagh", "Sliabh Bawn"]), "zone"] = "W"
+    g.loc[g.node == "Barrymore", "zone"] = "SE"
+    g.loc[g.node == "Moneypoint", "zone"] = "W"
     g["controllable"] = g.control.astype(str).str.strip() == "Y"
     return g.reset_index(drop=True)
+
+
+def controllable_2026(case):
+    """EirGrid's own list of controllable farms at the end of 2026, by dispatch down region and station
+    (controllable_2026.csv), with the uncontrollable farms of `farms`."""
+    f = pd.read_csv(Path(__file__).with_name("controllable_2026.csv"))
+    f["bus"] = f.node.map(locate(case, f.node))
+    f["controllable"] = True
+    rest = farms(case)
+    rest = rest[~rest.controllable & (rest.type == "wind")]
+    return pd.concat([f, rest], ignore_index=True)[["name", "node", "type", "mec", "zone", "controllable", "bus"]]
 
 
 def built(names, day):

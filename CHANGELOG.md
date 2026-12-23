@@ -3,6 +3,32 @@
 Handover record of changes to `DemonstratorV2.py` and its data builder `build_all_island_dd.py`.
 The full methodology is in `Technical_Briefing_README.docx`.
 
+## Nodal model: station-by-station test and Edenderry: 23 December 2026
+
+Branch `nodal-transmission-model`. `Gamma.py` is not affected.
+- `window.py`, options `observed` and `plant`: the model is run for 24 October to 30 November 2026 with SEMO's availability for each farm and metered power stations, and compared with SEMO's instructions at 72 stations. IE wind constraint, % of IE available wind energy: recorded 7.0, model 3.4. Tables `window_runs.csv` and `window_stations.csv`.
+- `semo_farms.csv`, `semo_plant.csv`, `controllable_2026.csv`: SEMO units matched to EirGrid's farm list, and to the study-case power stations.
+- `dispatch.py`: the biomass station at Edenderry is must-run, as other biomass and waste plant already was. Before, the assumed merit order left it off. SEMO metering shows it running in every hour of the window. It uses the same lines as the midlands bog farms.
+- `sites.farms`: Barrymore is SE and Moneypoint is W, as in EirGrid's farm list. Before, they were MID and SW.
+
+| IE wind constraint, % of IE available wind energy | Recorded | Before | Now |
+|---|---|---|---|
+| 2021 | 4.46 | 1.43 | 1.38 |
+| 2022 | 4.82 | 2.62 | 2.56 |
+| 2023 | 4.20 | 2.47 | 2.37 |
+| 2024 | 5.12 | 2.79 | 2.68 |
+| 2025 | 6.68 | 4.45 | 4.76 |
+| 2025, sensitivity: 100% post-contingency limit | 6.68 | 6.23 | 6.66 |
+
+| Zone, controllable wind 2025, % of its available energy | Recorded | Before | Now |
+|---|---|---|---|
+| NW | 13.0 | 7.8 | 7.7 |
+| W | 10.2 | 9.4 | 9.2 |
+| MID | 12.0 | 3.0 | 5.9 |
+| NE | 0.4 | 6.6 | 6.5 |
+| SE | 1.6 | 3.2 | 2.9 |
+| SW | 1.9 | 1.4 | 1.4 |
+
 ## Constraint by wind farm from SEMO reports: 23 December 2026
 
 Branch `nodal-transmission-model`. New `analysis/nodal/semo.py`, `semo_units.csv` and `analysis/output/nodal/semo_stations.csv`. No model result changes.

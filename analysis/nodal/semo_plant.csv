@@ -1,0 +1,34 @@
+unit,station,bus
+GU_400850,Aghada AD2,10470
+GU_400762,Great Island,27474
+GU_400540,Huntstown 2,29673
+GU_400480,Huntstown 1,29672 29671
+GU_400324,Poolbeg A,50274 50275 50276
+GU_400325,Poolbeg B,50274 50275 50276
+GU_400530,Tynagh,51771 51772
+GU_400500,Dublin Bay,31271
+GU_400930,Whitegate,28571
+GU_401860,Edenderry (biomass),19471
+GU_401010,Edenderry peaker,19472
+GU_401011,Edenderry peaker,19473
+GU_402030,Dublin Waste to Energy,46511
+GU_401230,Meath Waste to Energy,68230
+GU_400120,Aughinish SK3,50573
+GU_400121,Aughinish SK4,50574
+GU_400271,Moneypoint 2,39472
+GU_400181,Aghada AT11,10472
+GU_400182,Aghada AT12,10473
+GU_400183,Aghada AT14,10474
+GU_403680,Corduff Flexgen,20401
+GU_403620,Poolbeg Flexgen,44703
+GU_403610,Ringsend Flexgen,31273
+GU_400770,Rhode 1,22671
+GU_400771,Rhode 2,22672
+GU_407560,Ballymakaily,69182
+GU_407570,Ballymakaily,69182
+GU_403450,Ballymakaily,69182
+GU_407580,Ballymakaily,69183
+GU_407590,Ballymakaily,69183
+GU_407600,Ballymakaily,69183
+GU_405850,North Wall emergency plant,42471
+GU_406490,Tarbert emergency plant,51475

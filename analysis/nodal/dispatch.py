@@ -45,6 +45,7 @@ PUBLISHED = {
     ("ARVA", "CARRICK"): _DONEGAL + ", Castlebar, Dalton, Sliabh Bawn, Srahnakilly",
     ("CASTLEBAR", "CLOON"): _MAYO,
     ("CASHLA", "DALTON"): _MAYO}
+MUST_RUN = [12, 15]  # study-file owners: Edenderry (peat, now biomass), and waste, combined heat and power and biomass
 HEADROOM = 700.0  # MW above expected thermal output, about the largest single infeed plus regulation
 PST_RANGE = np.deg2rad(30)
 # 110 kV circuits uprated during 2025 (EirGrid Transmission Outage Programme 2026 overview): ends, then the date from
@@ -71,11 +72,14 @@ class Options:
     connected: bool = True      # farms enter service on the dates in farm_connections.csv
     published: bool = False     # with `group`: use EirGrid's published membership for the circuits in PUBLISHED
     opened: tuple = ()          # circuits kept open all year, as (station, station) pairs: a test of sectionalising
+    observed: str | None = None  # pickled hourly availability by farm (see semo.observed): replaces the weather and the farm
+    #                             list, and results are kept by farm and day
+    plant: bool = True          # with `observed`: power stations are on when SEMO metered them, not in the assumed order
     days: tuple | None = None   # restrict to these days of the year (0-based)
 
 
 @lru_cache
-def hourly(year):
+def hourly(year, observed=None):
     """Recorded system data for the year on local clock hours, MW, with the UTC hour of the year for the weather."""
     s = pd.read_excel(CACHE / f"system_{year}.xlsx")
     s.columns = [str(k).strip() for k in s.columns]
@@ -97,6 +101,10 @@ def hourly(year):
         d = pd.read_csv(INPUTS / f, parse_dates=["datetime"]).drop_duplicates("datetime").set_index("datetime")
         for k in ("av", "curtailment", "constraint"):
             h[f"{tech}{k}"] = d[f"{k}_mwh"].reindex(h.index)
+    if observed:  # wind record from SEMO; solar curtailment is not taken out
+        o = pd.read_pickle(observed)
+        h["av"] = h.ie_wind_avail.where(h.index.isin(o["farms"].index))
+        h["curtailment"], h["constraint"] = o["curtailment"].reindex(h.index), o["constraint"].reindex(h.index)
     h = h[h["av"].notna() & h.ie_demand.notna()]
     h = h.fillna(0.0)
     start = pd.Timestamp(year, 1, 1)
@@ -113,13 +121,13 @@ def season(day):
 class Fleet:
     """Injections by site for one study case."""
 
-    def __init__(self, case):
+    def __init__(self, case, by_farm=False):
         self.case, bus = case, case.bus
-        f = sites.farms(case).dropna(subset=["bus"])
+        f = (sites.controllable_2026 if by_farm else sites.farms)(case).dropna(subset=["bus"])
         f["bus"] = f.bus.astype(int)
-        self.farms = f.groupby(["type", "bus", "controllable", "zone"], as_index=False).mec.sum()
+        keys = ["type", "bus", "controllable", "zone"] + ["name"] * by_farm
+        self.farms = f.groupby(keys, as_index=False).mec.sum()
         self.farms = self.farms.sort_values("type", ascending=False).reset_index(drop=True)
-        keys = ["type", "bus", "controllable", "zone"]
         self.list = f.merge(self.farms.reset_index(names="row")[keys + ["row"]], on=keys)
         self.is_wind = (self.farms.type == "wind").values
         self.latlon = sites.coordinates(case)
@@ -153,7 +161,7 @@ class Fleet:
         on = ["DUBLIN_BAY_P", "BS_HUNTSTOWN", "WHITEGATE", "GI CCGT"] + (["TYNAGH"] if ie_wind < 1000 else [])
         low[t.name.isin(on)] = 0.45 * t.pmax
         low[t.name.isin(["SEAL_ROCK"])] = 0.7 * t.pmax
-        low[t.owner == 15] = np.maximum(low, 0.6 * t.pmax)
+        low[t.owner.isin(MUST_RUN)] = np.maximum(low, 0.6 * t.pmax)
         return low
 
 
@@ -183,13 +191,27 @@ class Year:
         sv, wp = (Case(STUDY / f"TYTFS2024_{k}2024_V33.raw") for k in ("SV", "WP"))
         shoulder = Case(STUDY / "TYTFS2024_WP2024_V33.raw")
         shoulder.branch["rate"] = _rates(wp, sv)
-        self.fleet = {k: Fleet(c) for k, c in (("summer", sv), ("winter", wp), ("shoulder", shoulder))}
-        self.h = hourly(year)
+        self.fleet = {k: Fleet(c, bool(opt.observed)) for k, c in (("summer", sv), ("winter", wp), ("shoulder", shoulder))}
+        self.h = hourly(year, opt.observed)
+        self.observed = pd.read_pickle(opt.observed)["farms"] if opt.observed else None
         lo, hi = self.fleet["summer"], self.fleet["winter"]
         self.span = {k: (getattr(lo, k).sum(), getattr(hi, k).sum()) for k in ("load_ie", "load_ni")}
         self.loads = {k: pd.concat([getattr(lo, k), getattr(hi, k)], axis=1, keys=["a", "b"]).fillna(0) for k in self.span}
         self.outages = {k: circuit_outages(CACHE / f"outages_{year}.xlsx", f.case).dropna(subset=["branches"])
                         for k, f in self.fleet.items()} if opt.outages else None
+
+        self.plant = self._plant() if opt.observed and opt.plant else None
+
+    def _plant(self):
+        """Metered output by bus and hour; units sharing a meter split it by capacity."""
+        t, p = pd.read_pickle(self.opt.observed)["plant"], self.fleet["winter"].thermal.pmax
+        out, self.metered = pd.DataFrame(0.0, self.h.index, p.index), []
+        for u in pd.read_csv(sites.Path(__file__).with_name("semo_plant.csv")).itertuples():
+            buses = [int(b) for b in str(u.bus).split()]
+            self.metered += buses
+            for b in buses:
+                out[b] += t[u.unit].reindex(out.index).fillna(0) * p[b] / p[buses].sum()
+        return out
 
     def out(self, name, day):
         if not self.outages:
@@ -241,13 +263,19 @@ def _day(y, day):
     limit0, limit1 = rate * opt.margin, rate * opt.n1_limit * opt.margin
     pm, po = np.where(np.abs(grid.lodf) > 0.01)  # pairs where the outage moves at least 1% of its flow on to the circuit
     factor = grid.lodf[pm, po]
-    if opt.weather:
+    if opt.weather and y.observed is None:
         cf = sites.profiles_at(y.year, fl.latlon.loc[fm.bus[wind]], hours.utc.values)
         ncf = sites.profiles_at(y.year, fl.latlon.loc[fl.ni_wind.index], hours.utc.values)
     else:
         cf, ncf = np.ones((len(hours), wind.sum())), np.ones((len(hours), len(fl.ni_wind)))
     w_total = (hours["av"] - (hours.curtailment if opt.boundary else 0)).clip(lower=0).values
-    W = sites.share(cf, cap[wind], w_total)
+    if y.observed is None:
+        W = sites.share(cf, cap[wind], w_total)
+    else:  # farms without a SEMO unit share what is left of the recorded total by capacity
+        W = y.observed.reindex(index=hours.index, columns=fm.name[wind]).values * there[wind]
+        rest = np.isnan(W)
+        left_over = np.maximum(w_total - np.nansum(W, axis=1), 0)
+        W = np.where(rest, sites.share(cf, np.where(rest[0], cap[wind], 0), left_over), W)
     s_total = (hours.ie_solar - (hours.solar_curtailment if opt.boundary else 0)).clip(lower=0).values
     S = cap[~wind] / max(cap[~wind].sum(), 1.0) * s_total[:, None]  # no solar farm is connected before 2023
     nw = live(fl.ni_wind.index)
@@ -297,6 +325,13 @@ def _day(y, day):
             if opt.commitment:
                 on, lo = committed(th, lo, spare)
                 start = np.where(on, 0.0, 1.0)
+            if y.plant is not None:  # metered units: must-run plant at its output, the rest free down to minimum load
+                p, must = y.plant.loc[r.Index, th.index].values, np.isin(th.owner, MUST_RUN)
+                metered = np.isin(th.index, y.metered)
+                on = np.where(metered, p > 5, must)
+                start = np.where(on, 0.0, 1.0)
+                lo = np.where(metered, np.where(must, p, np.minimum(p, 0.45 * th.pmax)), np.where(must, 0.6 * th.pmax, 0))
+                hi = np.where(metered & must, p, th.pmax)
             if lo.sum() > spare:  # recorded output had fewer units on: scale them down rather than cut wind for it
                 lo = lo * max(spare, 0) / lo.sum()
         surplus = max(P.sum() + lo.sum() - need, 0)  # only without the recorded boundary
@@ -407,7 +442,7 @@ def run(year, opt=Options(), workers=None):
             code = 1
             try:
                 with open(f"{tmp}/{w}", "wb") as f:
-                    pickle.dump([(d.month, *_day(y, d)) for d in days[w::workers]], f)
+                    pickle.dump([(d if opt.observed else d.month, *_day(y, d)) for d in days[w::workers]], f)
                 code = 0
             except BaseException:
                 import traceback
@@ -422,7 +457,7 @@ def run(year, opt=Options(), workers=None):
                          columns=["time", "wind", "wind_cut", "solar", "solar_cut", "left"]).set_index("time").sort_index()
     farms = y.fleet["winter"].farms
     site = pd.concat([farms.assign(month=d[0], cut=d[2], avail=d[3]) for d in parts])
-    site = site.groupby(["type", "bus", "controllable", "zone", "month"], as_index=False)[["cut", "avail"]].sum()
+    site = site.groupby(["type", "bus", "controllable", "zone", "month"] + ["name"] * bool(opt.observed), as_index=False)[["cut", "avail"]].sum()
     binds = sum((d[4] for d in parts), Counter())
     return hours, site, binds, y.h
 

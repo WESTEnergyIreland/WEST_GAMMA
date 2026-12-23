@@ -1,0 +1,6 @@
+run,model_pct,recorded_pct,daily_correlation,wide_hours,wide_model_gwh,wide_recorded_gwh,other_model_gwh,other_recorded_gwh,MID_model,MID_recorded,NE_model,NE_recorded,NW_model,NW_recorded,SE_model,SE_recorded,SW_model,SW_recorded,W_model,W_recorded
+Assumed merit order,3.91,6.97,0.86,65,18.68,37.92,42.33,70.95,9.46,13.76,7.75,0.0,2.18,10.08,0.0,0.55,0.93,4.3,5.79,11.49
+Metered power stations,3.4,6.97,0.88,65,17.47,37.92,35.6,70.95,6.9,13.76,6.6,0.0,2.11,10.08,0.0,0.55,0.9,4.3,5.82,11.49
+"Metered power stations, intact network",1.72,6.97,0.87,65,9.22,37.92,17.59,70.95,2.49,13.76,0.23,0.0,0.68,10.08,0.0,0.55,0.76,4.3,3.83,11.49
+"Metered power stations, post-contingency limit 100% of rating",4.95,6.97,0.9,65,23.82,37.92,53.44,70.95,9.53,13.76,10.48,0.0,3.81,10.08,0.0,0.55,2.02,4.3,7.69,11.49
+"Metered power stations, EirGrid's published groups",3.5,6.97,0.89,65,17.9,37.92,36.75,70.95,7.24,13.76,7.03,0.0,3.24,10.08,0.1,0.55,0.87,4.3,5.98,11.49

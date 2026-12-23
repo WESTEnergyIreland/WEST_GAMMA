@@ -74,32 +74,69 @@ def split(available, local, system):
     return constraint, np.clip(np.minimum(available, local) - system, 0, None)
 
 
-def stations(folder):
-    units = pd.read_csv(HERE / "semo_units.csv").set_index("unit")
+def by_unit(folder, units):
+    """5-minute times and, for each unit, available, constrained, curtailed and metered MW and whether a local limit is on."""
     keys = ["EffTime", "InstrIssueTime", "ResourceName", "DispatchInstructionMW", "InstructionCombinationCode"]
-    orders = pd.concat([read(folder, f"PUB_DailyDispatchInstr{d}_*", keys, units.index) for d in ("D1", "D4")])
+    orders = pd.concat([read(folder, f"PUB_DailyDispatchInstr{d}_*", keys, units) for d in ("D1", "D4")])
     orders = orders.drop_duplicates().assign(EffTime=lambda d: pd.to_datetime(d.EffTime),
                                              InstrIssueTime=lambda d: pd.to_datetime(d.InstrIssueTime),
                                              mw=lambda d: d.DispatchInstructionMW.astype(float))
     half = {}
     for name, pattern, field in (("available", "PUB_AvgOutturnAvail_*", "AvgOutturnAvail"),
                                  ("metered", "PUB_DailyMeterDataD1_*", "MeteredMW")):
-        d = read(folder, pattern, ["StartTime", "ResourceName", field], units.index)
+        d = read(folder, pattern, ["StartTime", "ResourceName", field], units)
         d = d.drop_duplicates(["StartTime", "ResourceName"], keep="last")
         half[name] = d.assign(StartTime=pd.to_datetime(d.StartTime), v=d[field].astype(float)).pivot(
             index="StartTime", columns="ResourceName", values="v")
     first = max(half["metered"].index.min().ceil("D"), half["available"].index.min().ceil("D"))
     times = pd.date_range(first, half["metered"].index.max().ceil("D"), freq="5min", inclusive="left")
-    out = []
-    for u, farm in units.iterrows():
+    out = {}
+    for u in units:
         mine = orders[orders.ResourceName == u].sort_values(["EffTime", "InstrIssueTime"], kind="stable")
         local, system = limits(zip(mine.EffTime, mine.mw, mine.InstructionCombinationCode), times)
         a = half["available"][u].reindex(times, method="ffill", limit=5).fillna(0).values
         con, cur = split(a, local, system)
         # the metering report gives MWh per half hour, not MW: twice its value matches output under a limit
         m = 2 * half["metered"][u].reindex(times, method="ffill", limit=5).values
-        on = np.isfinite(local) & ~np.isnan(m)
-        out.append((farm.zone, farm.station, half["available"][u].max(), a.sum() / 12, con.sum() / 12, cur.sum() / 12,
+        out[u] = a, con, cur, m, np.isfinite(local)
+    return times, out
+
+
+def observed(folder, target):
+    """Hourly availability by farm, net of curtailment, for `Options(observed=target)`, on local clock hours, with the
+    constraint and curtailment of all the units in semo_farms.csv, and the metered output of the power stations in
+    semo_plant.csv by unit. SEMO's times are UTC."""
+    farm = pd.read_csv(HERE / "semo_farms.csv").set_index("unit").farm
+    times, units = by_unit(folder, farm.index)
+
+    def local_hours(d):
+        d.index = d.index.tz_localize("UTC").tz_convert("Europe/Dublin")
+        d = d.resample("h").mean()
+        d.index = d.index.tz_localize(None)
+        return d[~d.index.duplicated()]
+
+    def hourly(k):
+        return local_hours(pd.DataFrame({u: v[k] for u, v in units.items()}, index=times)).T.groupby(farm).sum().T
+
+    plant = pd.read_csv(HERE / "semo_plant.csv").unit
+    m = read(folder, "PUB_DailyMeterDataD1_*", ["StartTime", "ResourceName", "MeteredMW"], set(plant))
+    m = m.drop_duplicates(["StartTime", "ResourceName"], keep="last")
+    m = m.assign(StartTime=pd.to_datetime(m.StartTime), v=2 * m.MeteredMW.astype(float))  # MWh per half hour to MW
+    m = local_hours(m.pivot(index="StartTime", columns="ResourceName", values="v").clip(lower=0))
+
+    a, con, cur = (hourly(k) for k in range(3))
+    pd.to_pickle({"farms": a - cur, "cut": con, "constraint": con.sum(axis=1), "curtailment": cur.sum(axis=1),
+                  "plant": m}, target)
+
+
+def stations(folder):
+    units = pd.read_csv(HERE / "semo_units.csv").set_index("unit")
+    times, parts = by_unit(folder, units.index)
+    out = []
+    for u, farm in units.iterrows():
+        a, con, cur, m, limited = parts[u]
+        on = limited & ~np.isnan(m)
+        out.append((farm.zone, farm.station, a.max(), a.sum() / 12, con.sum() / 12, cur.sum() / 12,
                     (a - con - cur)[on].sum() / 12, m[on].sum() / 12))
     cols = ["available_mwh", "constraint_mwh", "curtailment_mwh", "expected_under_limit_mwh", "metered_under_limit_mwh"]
     t = pd.DataFrame(out, columns=["zone", "station", "highest_available_mw", *cols])
@@ -114,4 +151,5 @@ def stations(folder):
 if __name__ == "__main__":
     where = Path(sys.argv[1])
     fetch(where)
+    observed(where, HERE.parents[1] / "Data_inputs" / "nodal_cache" / "observed_2026.pkl")
     stations(where).to_csv(HERE.parents[1] / "analysis" / "output" / "nodal" / "semo_stations.csv", index=False)
